@@ -64,6 +64,20 @@ About page and the intros. Notes, posts, projects and courses each have a
 section of the site. Each maps to one vault folder.
 _Avoid_: category, section, type
 
+**Main nav**:
+The links at the top of every page: the site's sections in order, then a few
+of my pages beyond it (the clascii showcase, Czeching news). The current
+section is shown as `[>name]`; a page outside the site is never marked
+current. The list beyond the sections stays short and does not grow for every
+project.
+_Avoid_: menu, header
+
+**Czeching news**:
+My daily Czech news digest, written by AI. It is a separate site on the same
+Pages domain, built from its own repo; this site links to it from the main
+nav and never builds it.
+_Avoid_: blog, section, subsite
+
 **Front matter**:
 The YAML fields at the top of a page. Each collection takes a fixed set,
 listed in `docs/front-matter.md`; a field in the wrong form, or one the
@@ -288,7 +302,7 @@ _Avoid_: footer (that is the bar below it)
 A page of the site that runs one of my libraries in the garden's design, at
 `/showcase/<library>/`. It shows what the library does and leaves out how
 fast it does it. The library's own demo, which its repo publishes, is a
-separate page.
+separate page. clascii's showcase is reached from the main nav.
 _Avoid_: demo (that is the repo's page)
 
 **Pond**:

@@ -75,6 +75,7 @@ and the images the content embeds in `assets/img/`, which the site serves at
 | Part | What it does |
 |---|---|
 | `astro.config.mjs` | The site's configuration, with the base path from `SITE_BASE` and the markdown pipeline. |
+| `src/lib/site.ts`, `src/layouts/Page.astro` | The frame every page shares, with the **main nav**: the site's sections in order, then my pages beyond it, which never take the base path. |
 | `src/lib/base-path.ts` | Puts the base path in front of the content's site-absolute links, when there is one. |
 | `src/lib/markdown/` | Renders normalized markdown in the house style: section headings with their trailing vines, callouts, math, figures, tables, task lists and links to **stubs**, as Sätteri plugins. |
 | `src/components/Prose.astro` | Wraps a page's rendered markdown in the prose styles, `src/styles/prose.css`. |
