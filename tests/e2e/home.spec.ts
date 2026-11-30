@@ -92,11 +92,16 @@ test('the shell links every section and serves its own fonts', async ({ page }) 
   await page.evaluate(() => document.fonts.ready);
 
   const nav = page.getByRole('navigation', { name: 'Main' });
-  const sections = ['about', 'notes', 'posts', 'projects', 'courses', 'cv'];
-  await expect(nav.getByRole('link')).toHaveText(sections.map((section) => `[${section}]`));
-  for (const section of sections) {
-    await expect(nav.getByRole('link', { name: `[${section}]` })).toHaveAttribute('href', `/${section}/`);
+  const links: [string, string][] = [
+    ...['about', 'notes', 'posts', 'projects', 'courses', 'cv'].map((section): [string, string] => [section, `/${section}/`]),
+    ['clascii', '/showcase/clascii/'],
+    ['news', 'https://schrodlm.github.io/czeching-news/'],
+  ];
+  await expect(nav.getByRole('link')).toHaveText(links.map(([name]) => `[${name}]`));
+  for (const [name, href] of links) {
+    await expect(nav.getByRole('link', { name: `[${name}]` })).toHaveAttribute('href', href);
   }
+  await expect(nav.getByRole('link', { name: '[news]' })).toHaveAttribute('hreflang', 'cs');
   expect(fonts.length).toBeGreaterThan(0);
   for (const font of fonts) expect(new URL(font).origin).toBe(new URL(page.url()).origin);
   const loaded = await page.evaluate(() =>
