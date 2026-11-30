@@ -39,6 +39,12 @@ describe('Page', () => {
     expect(html).toMatch(/<a href="https:\/\/schrodlm\.github\.io\/czeching-news\/" hreflang="cs"[^>]*>\[news<span class="pole"/);
   });
 
+  it('flies the Czech flag only from my news, as art', async () => {
+    const html = await render();
+    expect(html.match(/<svg/g)).toHaveLength(1);
+    expect(html).toMatch(/\[news<span class="pole"[^>]*>\]<span class="mast" aria-hidden="true"/);
+  });
+
   it('marks no section on a page outside them', async () => {
     const html = await render();
     expect(html).not.toContain('aria-current');
