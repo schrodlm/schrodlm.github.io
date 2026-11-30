@@ -55,7 +55,7 @@ const nav = navFor(section, Astro.url.pathname, import.meta.env.BASE_URL);
               {
                 nav.map((item) => (
                   <li>
-                    <a href={item.href} aria-current={item.current}>
+                    <a href={item.href} hreflang={item.hreflang} aria-current={item.current}>
                       {item.current ? `[>${item.name}]` : `[${item.name}]`}
                     </a>
                   </li>
