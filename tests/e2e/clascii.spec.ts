@@ -23,7 +23,9 @@ test('the generator draws plasma in the pond, with every control beside it', asy
   for (const name of ['default', 'nonlinear-default', 'bourke', 'your own', 'braille, ordered', 'braille, diffusion', 'braille, threshold'])
     await expect(settings.getByRole('radio', { name: new RegExp(`^\\[?>?${name}\\]?$`) })).toBeAttached();
   for (const name of ['flip ↕', 'flip ↔', 'invert', 'colours']) await expect(settings.getByRole('checkbox', { name })).toBeAttached();
-  await expect(page.getByRole('link', { name: '[>projects]' })).toHaveAttribute('aria-current', 'true');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await expect(nav.getByRole('link', { name: '[>clascii]' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('link', { name: '[projects]' })).not.toHaveAttribute('aria-current');
   await expect(page).toHaveScreenshot('clascii.png', { fullPage: true });
 });
 
