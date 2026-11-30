@@ -102,6 +102,9 @@ test('the shell links every section and serves its own fonts', async ({ page }) 
     await expect(nav.getByRole('link', { name: `[${name}]` })).toHaveAttribute('href', href);
   }
   await expect(nav.getByRole('link', { name: '[news]' })).toHaveAttribute('hreflang', 'cs');
+  const flag = nav.getByRole('link', { name: '[news]' }).locator('svg');
+  if ((page.viewportSize()?.width ?? 0) > 700) await expect(flag).toBeVisible();
+  else await expect(flag).toBeHidden();
   expect(fonts.length).toBeGreaterThan(0);
   for (const font of fonts) expect(new URL(font).origin).toBe(new URL(page.url()).origin);
   const loaded = await page.evaluate(() =>
