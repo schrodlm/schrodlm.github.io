@@ -12,7 +12,7 @@ export type Section = (typeof SECTIONS)[number];
 // Where a section lives, when it isn't at /<section>/.
 const PATHS: Partial<Record<Section, string>> = { clascii: '/showcase/clascii/' };
 
-interface NavItem {
+export interface NavItem {
   name: Section | 'news';
   href: string;
   current: 'page' | 'true' | undefined;

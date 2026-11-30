@@ -36,7 +36,7 @@ describe('Page', () => {
   it('says only my news opens a Czech page', async () => {
     const html = await render();
     expect(html.match(/hreflang=/g)).toHaveLength(1);
-    expect(html).toMatch(/<a href="https:\/\/schrodlm\.github\.io\/czeching-news\/" hreflang="cs"[^>]*>\[news\]<\/a>/);
+    expect(html).toMatch(/<a href="https:\/\/schrodlm\.github\.io\/czeching-news\/" hreflang="cs"[^>]*>\[news<span class="pole"/);
   });
 
   it('marks no section on a page outside them', async () => {

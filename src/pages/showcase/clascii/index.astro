@@ -6,6 +6,7 @@
 // page around the pond; without JavaScript the pond says what it would do and where the library is.
 import '../../../styles/garden.css';
 import Head from '../../../components/Head.astro';
+import NavLabel from '../../../components/NavLabel.astro';
 import { withBase } from '../../../lib/base-path';
 import { shown, track } from '../../../lib/clascii/controls';
 import { drawBand, drawMargins, drawSoil, html, WIDTH } from '../../../lib/clascii/jungle';
@@ -196,7 +197,7 @@ const greys = [
                 nav.map((item) => (
                   <li>
                     <a href={item.href} hreflang={item.hreflang} aria-current={item.current}>
-                      {item.current ? `[>${item.name}]` : `[${item.name}]`}
+                      <NavLabel item={item} />
                     </a>
                   </li>
                 ))
