@@ -14,7 +14,7 @@ import { trail } from '../../../lib/trail';
 
 const REPO = 'https://github.com/schrodlm/clascii';
 const link = (path: string) => withBase(path, import.meta.env.BASE_URL);
-const nav = navFor('projects', Astro.url.pathname, import.meta.env.BASE_URL);
+const nav = navFor('clascii', Astro.url.pathname, import.meta.env.BASE_URL);
 
 // The margins are drawn here for a 1280-pixel window, and the page redraws them for its own.
 const band = html(drawBand(WIDTH, 0));
@@ -195,7 +195,7 @@ const greys = [
               {
                 nav.map((item) => (
                   <li>
-                    <a href={item.href} aria-current={item.current}>
+                    <a href={item.href} hreflang={item.hreflang} aria-current={item.current}>
                       {item.current ? `[>${item.name}]` : `[${item.name}]`}
                     </a>
                   </li>
