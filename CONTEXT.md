@@ -68,8 +68,9 @@ _Avoid_: category, section, type
 The links at the top of every page: the site's sections in order, then a few
 of my pages beyond it (the clascii showcase, Czeching news). The current
 section is shown as `[>name]`; a page outside the site is never marked
-current. The list beyond the sections stays short and does not grow for every
-project.
+current. A link to a Czech page flies a little Czech flag from its closing
+bracket, where the nav fits on one row. The list beyond the sections stays
+short and does not grow for every project.
 _Avoid_: menu, header
 
 **Czeching news**:
