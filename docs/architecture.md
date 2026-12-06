@@ -98,10 +98,44 @@ and the images the content embeds in `assets/img/`, which the site serves at
 | `src/lib/lamplit-desk.ts` | Draws the CV's plate, frame by frame, for its animation and for its still. |
 | `src/pages/showcase/clascii/`, `src/scripts/clascii.ts` | The **showcase** of my ASCII art library, clascii, at `/showcase/clascii/`: it runs in its **pond**, with every control of its demo. The library's build is vendored in `public/vendor/clascii/` and loaded only there. |
 | `src/lib/clascii/` | What that page works out without a browser: the settings from its controls, the ring the new art spreads in, and the jungle at night around it. |
+| `src/components/Flashcards.svelte` | The flashcards page, the site's one Svelte island. `FlashcardStats.svelte` draws its statistics. |
+| `src/lib/flashcards/` | What that page works out: the files of the flashcards repository, when each card of a deck comes back, the statistics, GitHub's API, and what the browser keeps. |
 | `scripts/print-cv-pdf.mjs` | Prints `/cv/` from the built site to `cv/cv.pdf`, beside the page. |
 | `scripts/preview.sh` | Builds the preview from the vault and publishes it. |
 | `.github/workflows/deploy.yml` | The deploy. |
 | `.github/workflows/astro-ci.yml` | The checks. |
+
+## The flashcards
+
+The page at `/cards/` is the one part of the site that talks to something at
+run time. Its cards and my review sessions are not content of the site and never
+pass through the sync: they live in a private repository, `schrodlm/flashcards`
+([ADR 5](adr/0005-flashcards-live-in-their-own-private-repository.md)).
+
+```mermaid
+flowchart LR
+    vault["<b>Vault</b><br>cards written beside the notes"]
+    repo["<b>schrodlm/flashcards</b> · private<br>cards.json · images/ · reviews/"]
+    page["<b>/cards/</b><br>in my browser, with my token"]
+
+    vault -- "a tool outside this repo<br>pushes the cards" --> repo
+    repo -- "reads cards and past sessions" --> page
+    page -- "adds one file per review session" --> repo
+    repo -- "the same tool reads the sessions" --> vault
+```
+
+The page ships no cards. Opened without a token it shows a field for one; with
+a token, kept in the browser's local storage, it lists the repository through
+GitHub's API, reads `cards.json` and every file under `reviews/`, and replays
+the reviews through the scheduler (FSRS, from the `ts-fsrs` library) to learn
+which cards of each deck are due. The statistics are worked out from the same
+log every time; nothing but the log is stored. Files are kept in the browser by their git hash, so only
+new ones are fetched, and the page still opens without a connection.
+
+A finished session is written as a new file under `reviews/`, never as a change
+to an existing one, so two devices cannot overwrite each other. Every rating is
+first saved in the browser; a session that could not be written is sent the
+next time the page opens.
 
 ## The deploy
 

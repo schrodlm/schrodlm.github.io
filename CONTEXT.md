@@ -220,6 +220,24 @@ My curriculum vitae, a page of the site and a PDF printed from that page
 at every deploy.
 _Avoid_: resume
 
+**Flashcards**:
+The page at `/cards/` where I review cards made from my notes. It is the one
+page whose content is not in the site: the cards and my review sessions live
+in a private repository, which the browser reads and writes with my access
+token. Nothing links to it and search engines are told to skip it.
+_Avoid_: Anki, quiz
+
+**Deck**:
+A set of flashcards reviewed on its own, with its own daily limit of new cards
+and its own target: my notes are one deck, a language's vocabulary another.
+_Avoid_: set, collection, category
+
+**Review session**:
+One sitting at one deck, from "Začít" until the cards run out, the time is up
+or I stop. It is written to the flashcards repository as one new
+file.
+_Avoid_: round, test
+
 ### How the site looks
 
 **Meter**:
