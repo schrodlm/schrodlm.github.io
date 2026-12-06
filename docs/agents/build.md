@@ -37,9 +37,10 @@ one issue at a time: one issue, one branch, one PR into `main`. Read this,
    `npm run build:fixtures` and `npm run test:e2e`. Refresh screenshots only
    for changes you meant (`npm run test:e2e -- --update-snapshots`), and
    look at every new or changed screenshot before committing it.
-6. Push the branch and open a PR into `main` whose body follows the
-   `pr` template (Summary, Evidence, Merge Danger) and says `Closes #<issue>`.
-   Put screenshots in the Evidence. Don't merge it; it is reviewed before it
+6. Push the branch and open a PR into `main`. Its body is a few plain
+   sentences on what changes and why, then `Closes #<issue>`; a line starting
+   `Before merging:` or `Checked:` follows only when there is something to
+   say. No headings and no tables. Don't merge it; it is reviewed before it
    merges.
 
 ## Rules of the house
