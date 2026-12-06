@@ -1,0 +1,22 @@
+---
+// My flashcards, at /cards/. The page ships no cards: they and my results live in a private
+// repository, read with a token kept in the browser (ADR 5). It is linked from nowhere and kept
+// out of search, since nobody else can use it.
+import 'katex/dist/katex.min.css';
+import Flashcards from '../../components/Flashcards.svelte';
+import Page from '../../layouts/Page.astro';
+---
+
+<Page title="Kartičky" lang="cs" canonical={false} description="Moje kartičky k opakování.">
+  <h1>Kartičky</h1>
+  <noscript><p>Kartičky se načítají až v prohlížeči, bez JavaScriptu tu nic není.</p></noscript>
+  <Flashcards client:only="svelte" />
+</Page>
+
+<style>
+  h1 {
+    margin: 0 0 20px;
+    font-family: var(--mono);
+    font-size: 18px;
+  }
+</style>
