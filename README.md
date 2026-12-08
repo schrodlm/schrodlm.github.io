@@ -32,14 +32,14 @@
 Nothing on the site is written in this repository. The content lives in a
 private Obsidian vault. Every push there runs a sync that converts the
 Obsidian markdown into normalized markdown with
-[obsidian-md-converter](https://github.com/schrodlm/obsidian-md-converter) and
+[obsidian-powertool](https://github.com/schrodlm/obsidian-powertool) and
 commits the result into `src/content/` here. Every push to `main` builds the
 site with [Astro](https://astro.build) and deploys it to GitHub Pages.
 
 ```mermaid
 flowchart LR
     vault["<b>Vault</b><br>Obsidian, private"]
-    converter["<b>obsidian-md-converter</b>"]
+    converter["<b>obsidian-powertool</b>"]
     site["<b>This repo</b><br>Astro"]
     pages["<b>schrodlm.github.io</b><br>GitHub Pages"]
 
