@@ -62,9 +62,9 @@ projects:
   - name: rentczecher
     url: https://rentczecher.cz
     text: A local-first desktop app that watches four Czech property portals, shows each flat once across all of them, and scores it against your preferences. A Python engine (FastAPI, SQLite), a SvelteKit panel and a Tauri shell, shipped as signed, auto-updating installers for Windows, macOS and Linux.
-  - name: obsidian-md-converter
-    url: https://github.com/schrodlm/obsidian-md-converter
-    text: The Python CLI that publishes my Obsidian vault to this site, with about 100 tests, CI and a pre-commit validation hook.
+  - name: obsidian-powertool
+    url: https://github.com/schrodlm/obsidian-powertool
+    text: A Python CLI that publishes my Obsidian vault to this site and lets AI agents read what my notes say, over MCP. About 800 tests, CI, releases on PyPI and a pre-commit validation hook.
   - name: Coursework highlights
     items:
       - an OS kernel in C, built with a team of three (threads, virtual memory, user processes);
