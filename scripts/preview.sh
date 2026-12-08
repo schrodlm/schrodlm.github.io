@@ -7,7 +7,7 @@
 # folder, so nothing generated ever lands in this repo or in the vault.
 set -euo pipefail
 
-CONVERTER='git+https://github.com/schrodlm/obsidian-md-converter@v0.3.0'
+CONVERTER='obsidian-powertool==0.5.0'
 PREVIEW_REMOTE=${PREVIEW_REMOTE:-git@github.com:schrodlm/site-preview.git}
 BASE=/site-preview/
 
@@ -41,7 +41,7 @@ git -C "$site" archive HEAD | tar -x -C "$tmp/site"
 echo "Converting the vault"
 python3 -m venv "$tmp/venv"
 "$tmp/venv/bin/pip" install --quiet "$CONVERTER"
-"$tmp/venv/bin/obsidian-md-converter" --config "$config" --force \
+"$tmp/venv/bin/obsidian-powertool" publish --config "$config" --force \
   --obsidian-root "$tmp/vault" --output-root "$tmp/content"
 
 echo "Building the site below $BASE"
