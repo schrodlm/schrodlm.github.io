@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-My personal Astro site, the last stage of a pipeline: my private Obsidian vault syncs through `schrodlm/obsidian-md-converter` into this repo, which deploys to schrodlm.github.io. Read `docs/architecture.md` before touching the pipeline or how content renders. Binding decisions are the ADRs in `docs/adr/`.
+My personal Astro site, the last stage of a pipeline: my private Obsidian vault syncs through `schrodlm/obsidian-powertool` into this repo, which deploys to schrodlm.github.io. Read `docs/architecture.md` before touching the pipeline or how content renders. Binding decisions are the ADRs in `docs/adr/`.
 
 ## Working here
 

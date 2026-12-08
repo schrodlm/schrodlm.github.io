@@ -299,8 +299,8 @@ education:
     start: 2025-09
     end: present
 projects:
-  - name: obsidian-md-converter
-    url: https://github.com/schrodlm/obsidian-md-converter
+  - name: obsidian-powertool
+    url: https://github.com/schrodlm/obsidian-powertool
     text: The CLI that publishes my vault to this site.
   - name: Coursework highlights
     items:

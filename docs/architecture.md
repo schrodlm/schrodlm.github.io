@@ -11,7 +11,7 @@ design are the [ADRs](adr/).
 | Repository | Visibility | Job |
 |---|---|---|
 | The vault | private | Everything is written here. Every push to it runs a **sync**. |
-| [`schrodlm/obsidian-md-converter`](https://github.com/schrodlm/obsidian-md-converter) | public | The **converter**, a Python CLI that turns Obsidian markdown into **normalized markdown**. |
+| [`schrodlm/obsidian-powertool`](https://github.com/schrodlm/obsidian-powertool) | public | The **converter**, a Python CLI that turns Obsidian markdown into **normalized markdown**. |
 | `schrodlm/schrodlm.github.io` (this one) | public | The Astro site. Every push to `main` **deploys** it to [schrodlm.github.io](https://schrodlm.github.io). |
 
 ```mermaid
@@ -23,7 +23,7 @@ flowchart LR
         syncwf["<b>Sync</b><br>GitHub Actions"]
     end
 
-    converter["<b>obsidian-md-converter</b>"]
+    converter["<b>obsidian-powertool</b>"]
 
     subgraph siterepo ["schrodlm.github.io · public"]
         content["<b>Collections</b><br>src/content/"]
