@@ -3,7 +3,7 @@
 // is drawn at build time (pages/about/desk-[view].png.ts), so the plate, the list and its real
 // models are all here without JavaScript; lib/desk/stage.ts then turns the plate into a model that
 // moves. Controls that only work with the script are marked data-live and stay hidden until it runs.
-import { model, PARTS } from '../lib/desk/model';
+import { INKS, model, PARTS } from '../lib/desk/model';
 import { VIEWS } from '../lib/desk/render';
 import { withBase } from '../lib/base-path';
 
@@ -50,7 +50,7 @@ const no = (n: number) => String(n + 1).padStart(2, '0');
     {
       PARTS.map((part, n) => (
         <li>
-          <span class="part" data-part={part.key} style={`--part: var(--${model.by[part.key]!.ink})`}>
+          <span class="part" data-part={part.key} style={`--part: ${INKS[model.by[part.key]!.ink]}`}>
             <span class="no">{no(n)}</span>
             <span class="swatch" aria-hidden="true" />
             <span class="name">{part.name}</span>
