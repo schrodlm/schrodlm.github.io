@@ -2,6 +2,7 @@ import { satteriHeadingIdsPlugin } from '@astrojs/markdown-satteri';
 import type { HastPluginList } from 'satteri';
 import { basePathPlugin } from '../base-path';
 import { calloutPlugin } from './callouts';
+import { downloadPlugin } from './downloads';
 import { figurePlugin } from './figures';
 import { headingTrailPlugin } from './headings';
 import { mathPlugin } from './math';
@@ -23,6 +24,8 @@ export function houseStyle({ base, notesDir }: { base: string; notesDir: string 
     headingTrailPlugin,
     calloutPlugin,
     mathPlugin,
+    // Before figures, so a PDF standing alone in its paragraph is not framed as an image.
+    downloadPlugin,
     figurePlugin,
     tablePlugin,
     taskPlugin,

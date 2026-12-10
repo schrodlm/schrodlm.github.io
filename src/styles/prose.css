@@ -1,6 +1,6 @@
 /* Rendered markdown in the house style, inside components/Prose.astro. The plugins in
-   lib/markdown/ shape the HTML these rules draw: callouts, figures, scrolling tables, task boxes
-   and links to stubs. Every colour is one of the palette's in garden.css. */
+   lib/markdown/ shape the HTML these rules draw: callouts, figures, PDF downloads, scrolling
+   tables, task boxes and links to stubs. Every colour is one of the palette's in garden.css. */
 
 .prose {
   /* Code is coloured by Shiki's css-variables theme, from these. */
@@ -185,6 +185,22 @@ details.callout[open] > summary > .callout-title::after {
   font-size: 12px;
   line-height: 1.5;
   text-align: center;
+}
+
+/* An embedded PDF: the CV's download button (garden.css), with its label beside it. */
+.download {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 4px 0;
+}
+
+.download-label {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 /* Tables: Plex headers over a thin rule, scrolling sideways when wider than the column. */

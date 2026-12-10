@@ -59,6 +59,10 @@ Inline `code` reads in Plex.
 
 ![A small invented picture](/assets/img/sample-image.png)
 
+### A PDF
+
+![Image](/assets/img/sample-document.pdf)
+
 ### A wide table
 
 | Specimen | Head | Petals | Stem | Leaves | Where it grows | What it needs | Flowering month | Height in centimetres | Notes |
