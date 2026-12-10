@@ -1,9 +1,9 @@
 ---
-// A course's name in a list, in the course's own language: a link to its page when it has a review,
-// plain text when it has none and so no page.
-import type { CollectionEntry } from 'astro:content';
+// A course's name in a list, in the course's own language: a link to its page when it has one,
+// plain text when it has neither a review nor materials and so no page.
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { withBase } from '../lib/base-path';
-import { courseHref, courseName, hasReview } from '../lib/courses';
+import { courseHref, courseName, hasPage } from '../lib/courses';
 
 interface Props {
   course: CollectionEntry<'courses'>;
@@ -13,10 +13,11 @@ interface Props {
 const { course, class: className } = Astro.props;
 const { title, code, lang } = course.data;
 const name = courseName(title, code);
+const materials = await getCollection('materials');
 ---
 
 {
-  hasReview(course) ? (
+  hasPage(course, materials) ? (
     <a class={className} href={withBase(courseHref(course.id), import.meta.env.BASE_URL)} lang={lang}>
       {name}
     </a>

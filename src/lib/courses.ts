@@ -16,7 +16,7 @@ export interface Placed {
 export const courseHref = (id: string) => `/courses/${id}/`;
 export const universityHref = (id: string) => `/universities/${id}/`;
 
-/** A course has a page of its own only when it has a review to show: text below its front matter. */
+/** A course has a review when there is text below its front matter. */
 export const hasReview = (course: { body?: string | undefined }) => Boolean(course.body?.trim());
 
 export const materialHref = (id: string) => `/courses/${id}/`;
@@ -35,6 +35,10 @@ export function materialsOf<M extends { id: string }>(courseId: string, material
     .filter(({ id }) => courseOfMaterial(id) === courseId)
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
+
+/** A course has a page of its own when it has a review or materials to show. */
+export const hasPage = (course: { id: string; body?: string | undefined }, materials: readonly { id: string }[]) =>
+  hasReview(course) || materialsOf(course.id, materials).length > 0;
 
 interface MaterialPage {
   rendered?: { html: string } | undefined;
