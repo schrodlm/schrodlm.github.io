@@ -16,6 +16,14 @@ export const universityHref = (id: string) => `/universities/${id}/`;
 /** A course has a page of its own only when it has a review to show: text below its front matter. */
 export const hasReview = (course: { body?: string | undefined }) => Boolean(course.body?.trim());
 
+/** A material's id is its course's folder and its own file name: `<course>/<material>`. */
+export function materialParams(id: string): { course: string; material: string } {
+  const [course = '', material = ''] = id.split('/');
+  return { course, material };
+}
+
+export const courseOfMaterial = (id: string) => materialParams(id).course;
+
 /** The course's name: its title without the code in front, as in `NSWI035 - Principy…`. */
 export function courseName(title: string, code: string): string {
   const rest = title.slice(code.length);

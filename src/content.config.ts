@@ -24,6 +24,7 @@ import {
   text,
   url,
 } from './lib/front-matter';
+import { courseOfMaterial } from './lib/courses';
 
 // The sync writes the collections into src/content/. Tests and screenshots point CONTENT_DIR at the
 // invented sample content in tests/fixtures/content/ instead. A relative path is taken from the
@@ -33,10 +34,11 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)), process.env.
 /**
  * The pages in one folder of the content, each named by its path without `.md`: normalized markdown
  * names every file by its slug. Astro's default would let a `slug` field rename the page instead.
+ * `pattern` narrows which files of the folder belong to the collection.
  */
-const pages = (folder: string) =>
+const pages = (folder: string, pattern = '**/*.md') =>
   glob({
-    pattern: '**/*.md',
+    pattern,
     base: `${root}/${folder}`,
     generateId: ({ entry }) => {
       const id = entry.replace(/\.md$/, '');
@@ -170,8 +172,10 @@ const ratings = strict(
   'ratings',
 );
 
+// A course is a file at the top of courses/. The files in a folder beside it, named like the course,
+// are its materials.
 const courses = defineCollection({
-  loader: pages('courses'),
+  loader: pages('courses', '*.md'),
   schema: strict(
     {
       ...pageFields,
@@ -185,6 +189,20 @@ const courses = defineCollection({
     },
     'a course',
   ),
+});
+
+const materials = defineCollection({
+  loader: checked(pages('courses', '*/**/*.md'), (loaded) => {
+    const nested = loaded.filter(({ id }) => id.split('/').length > 2);
+    if (nested.length > 0) {
+      return `${nested.map(({ file }) => file).join(', ')}: a material sits directly in its course's folder, not deeper`;
+    }
+    const orphans = loaded.filter(({ id }) => !existsSync(join(root, 'courses', `${courseOfMaterial(id)}.md`)));
+    return orphans.length > 0
+      ? `${orphans.map(({ file }) => file).join(', ')}: a material sits in a folder named like its course, but there is no such course`
+      : undefined;
+  }),
+  schema: strict({ ...pageFields, date: isoDate.optional() }, 'a material'),
 });
 
 const universities = defineCollection({
@@ -289,4 +307,4 @@ const intros = defineCollection({
   schema: strict(pageFields, 'an intro'),
 });
 
-export const collections = { notes, posts, projects, devlogs, courses, universities, cv, about, intros };
+export const collections = { notes, posts, projects, devlogs, courses, materials, universities, cv, about, intros };

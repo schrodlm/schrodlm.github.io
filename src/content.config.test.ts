@@ -39,6 +39,7 @@ const valid = {
     ratings: { difficulty: 3.5, usefulness: 4, teaching: 5, worth_it: true },
     course_page: 'https://example.com/fex101',
   },
+  materials: { title: 'FEX101 01 homework', date: day('2025-10-19') },
   universities: { title: 'Faculty of Examples', short_name: 'FEX' },
   cv: {
     title: 'CV',
