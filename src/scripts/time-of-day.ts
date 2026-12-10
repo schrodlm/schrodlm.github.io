@@ -1,4 +1,4 @@
-// Whether the garden is shown by day or by night. The reader's system decides, unless the nav's
+// Whether the garden is shown by day or by night. The reader's system decides, unless the time
 // switch has set data-theme on <html>, which Head.astro restores from storage (under KEY) before
 // the first paint. garden.css reads the same attribute.
 

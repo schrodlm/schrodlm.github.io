@@ -63,9 +63,9 @@ const nav = navFor(section, Astro.url.pathname, import.meta.env.BASE_URL);
                   </li>
                 ))
               }
-              <TimeSwitch />
             </ul>
           </nav>
+          <TimeSwitch />
         </header>
         <main id="text" class="column">
           <slot />
@@ -132,12 +132,16 @@ const nav = navFor(section, Astro.url.pathname, import.meta.env.BASE_URL);
     pointer-events: none;
   }
 
+  /* The time switch sits in the masthead's right padding, so the nav wraps before reaching it. */
   .masthead {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 12px 24px;
+    box-sizing: border-box;
     padding-top: 30px;
+    padding-right: 30px;
     font-family: var(--mono);
   }
 
