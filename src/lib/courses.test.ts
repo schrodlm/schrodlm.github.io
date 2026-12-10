@@ -6,6 +6,7 @@ import {
   courseName,
   courseOfMaterial,
   formatRating,
+  hasPage,
   hasReview,
   materialHref,
   materialParams,
@@ -96,6 +97,19 @@ describe('a material', () => {
       material: 'fex101-01-first-homework',
     });
     expect(materialHref('fex101-sample-course/fex101-01-first-homework')).toBe('/courses/fex101-sample-course/fex101-01-first-homework/');
+  });
+});
+
+describe('a course page', () => {
+  const materials = [{ id: 'fex104/notes' }];
+
+  test('exists for a course with a review or with materials', () => {
+    expect(hasPage({ id: 'fex101', body: 'A review.' }, materials)).toBe(true);
+    expect(hasPage({ id: 'fex104', body: '' }, materials)).toBe(true);
+  });
+
+  test('does not exist for a course with neither', () => {
+    expect(hasPage({ id: 'fex102', body: '' }, materials)).toBe(false);
   });
 });
 
