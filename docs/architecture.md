@@ -69,15 +69,15 @@ Three consequences shape all work here:
 The site is built with Astro
 ([ADR 2](adr/0002-the-site-is-built-with-astro.md)). It reads normalized
 markdown from one content folder, `src/content/`: a folder per collection,
-and the images the content embeds in `assets/img/`, which the site serves at
-`/assets/img/`.
+and the images and PDFs the content embeds in `assets/img/`, which the site
+serves at `/assets/img/`.
 
 | Part | What it does |
 |---|---|
 | `astro.config.mjs` | The site's configuration, with the base path from `SITE_BASE` and the markdown pipeline. |
 | `src/lib/site.ts`, `src/layouts/Page.astro` | The frame every page shares, with the **main nav**: the site's sections in order, then my pages beyond it, which never take the base path. |
 | `src/lib/base-path.ts` | Puts the base path in front of the content's site-absolute links, when there is one. |
-| `src/lib/markdown/` | Renders normalized markdown in the house style: section headings with their trailing vines, callouts, math, figures, tables, task lists and links to **stubs**, as Sätteri plugins. |
+| `src/lib/markdown/` | Renders normalized markdown in the house style: section headings with their trailing vines, callouts, math, figures, embedded PDFs as download buttons, tables, task lists and links to **stubs**, as Sätteri plugins. |
 | `src/components/Prose.astro` | Wraps a page's rendered markdown in the prose styles, `src/styles/prose.css`. |
 | `src/pages/notes/`, `src/pages/posts/` | Each **note** at `/notes/<slug>/` and each **post** at `/posts/<slug>/`, laid out by `src/layouts/NoteOrPost.astro` with the page's **flower** and **specimen card**, and the lists at `/notes/` and `/posts/`. A note in a folder keeps the folder in its address, `/notes/<folder>/<slug>/`. |
 | `src/pages/index.astro` | The home page: the **garden** of the posts, drawn by `src/components/Garden.astro` and laid out by `src/lib/life/garden.ts`, then my **intro**, the recent posts and the projects in progress. |
@@ -87,7 +87,7 @@ and the images the content embeds in `assets/img/`, which the site serves at
 | `src/lib/neighbourhood.ts`, `src/components/Neighbourhood.astro` | Lay out and draw a note's **neighbourhood** in braille, at the end of its page, with its captions as links. |
 | `src/lib/graph-view.ts`, `src/components/GardenMap.astro`, `src/pages/graph/` | Lay out the whole **garden map** at build time, deterministically, and draw it in braille at `/graph/`, every note a link and every vine a layer brought up on hover by CSS alone. |
 | `src/pages/feed.xml.ts` | The RSS feed of the posts at `/feed.xml`, written by `src/lib/feed.ts`. |
-| `src/lib/content-images.ts` | Serves the content's images at `/assets/img/`, from the dev server and in the build. |
+| `src/lib/content-images.ts` | Serves the images and PDFs the content embeds at `/assets/img/`, from the dev server and in the build. |
 | `src/pages/courses/` | The **courses home** at `/courses/` and each reviewed course at `/courses/<slug>/`. |
 | `src/pages/universities/` | Each **university page** at `/universities/<slug>/`, under its building's plate. |
 | `src/lib/courses.ts` | What the course pages work out from the front matter: a course's name without its code, its **meters**, and the order of the lists. |
