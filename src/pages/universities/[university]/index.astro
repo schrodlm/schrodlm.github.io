@@ -3,15 +3,15 @@
 // text about it, then its courses by academic year and semester. The list is built from each
 // course's own university, year and semester. A course without a review is listed without a link.
 import { getCollection, render } from 'astro:content';
-import Page from '../../layouts/Page.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import Plate from '../../components/Plate.astro';
-import Prose from '../../components/Prose.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
-import Verdict from '../../components/Verdict.astro';
-import CourseName from '../../components/CourseName.astro';
-import { byYearAndSemester, compactScores, courseFacts } from '../../lib/courses';
-import { universityPlate } from '../../lib/plates';
+import Page from '../../../layouts/Page.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Plate from '../../../components/Plate.astro';
+import Prose from '../../../components/Prose.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import Verdict from '../../../components/Verdict.astro';
+import CourseName from '../../../components/CourseName.astro';
+import { byYearAndSemester, compactScores, courseFacts } from '../../../lib/courses';
+import { universityPlate } from '../../../lib/plates';
 
 export async function getStaticPaths() {
   const universities = await getCollection('universities');
