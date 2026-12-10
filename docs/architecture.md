@@ -88,9 +88,9 @@ and the images the content embeds in `assets/img/`, which the site serves at
 | `src/lib/graph-view.ts`, `src/components/GardenMap.astro`, `src/pages/graph/` | Lay out the whole **garden map** at build time, deterministically, and draw it in braille at `/graph/`, every note a link and every vine a layer brought up on hover by CSS alone. |
 | `src/pages/feed.xml.ts` | The RSS feed of the posts at `/feed.xml`, written by `src/lib/feed.ts`. |
 | `src/lib/content-images.ts` | Serves the content's images at `/assets/img/`, from the dev server and in the build. |
-| `src/pages/courses/` | The **courses home** at `/courses/` and each reviewed course at `/courses/<slug>/`. |
+| `src/pages/courses/` | The **courses home** at `/courses/`, each course with a review or materials at `/courses/<slug>/`, and each **material** at `/courses/<course>/<material>/`. |
 | `src/pages/universities/` | Each **university page** at `/universities/<slug>/`, under its building's plate. |
-| `src/lib/courses.ts` | What the course pages work out from the front matter: a course's name without its code, its **meters**, and the order of the lists. |
+| `src/lib/courses.ts`, `src/lib/leading-heading.ts` | What the course pages work out from the content: a course's name without its code, its **meters**, the order of the lists, which materials are a course's own, and a material's title from the heading it opens with. |
 | `src/pages/projects/`, `src/pages/devlogs/` | The projects list at `/projects/`, each project's page at `/projects/<slug>/`, and each devlog at `/devlogs/<slug>/`. |
 | `src/lib/projects.ts`, `src/lib/devlog.ts` | A project's milestone stages, sessions and **field journal**; a devlog's rendered HTML cut into its sections. |
 | `src/lib/session-trail.ts` | Lays out and draws a devlog's **session trail**. |
