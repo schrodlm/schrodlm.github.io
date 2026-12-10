@@ -1,14 +1,17 @@
 ---
 // My desk as a woodcut plate I can turn, with the list of its parts beneath it. The resting frame
-// is drawn at build time (pages/about/desk-[view].png.ts), so the plate, the list and its real
-// models are all here without JavaScript; lib/desk/stage.ts then turns the plate into a model that
-// moves. Controls that only work with the script are marked data-live and stay hidden until it runs.
+// is drawn at build time, by day and by night (pages/about/desk-[view]-[time].png.ts), so the
+// plate, the list and its real models are all here without JavaScript; lib/desk/stage.ts then
+// turns the plate into a model that moves. Controls that only work with the script are marked
+// data-live and stay hidden until it runs.
 import { INKS, model, PARTS } from '../lib/desk/model';
-import { VIEWS } from '../lib/desk/render';
+import { PAPERS, VIEWS, type Time } from '../lib/desk/render';
 import { withBase } from '../lib/base-path';
 
 const SCALE = 3;
-const src = (view: keyof typeof VIEWS) => withBase(`/about/desk-${view}.png`, import.meta.env.BASE_URL);
+// Both times are offered, each picture lazy, so the one not shown is never fetched.
+const src = (view: keyof typeof VIEWS, time: Time) =>
+  withBase(`/about/desk-${view}-${time}.png`, import.meta.env.BASE_URL);
 const { wide, narrow } = VIEWS;
 const size = `--w: ${wide.w * SCALE}px; --nw: ${narrow.w * SCALE}px;`;
 const no = (n: number) => String(n + 1).padStart(2, '0');
@@ -22,16 +25,21 @@ const no = (n: number) => String(n + 1).padStart(2, '0');
   </figcaption>
   <div class="plate">
     <div class="stage">
-      <picture>
-        <source media="(max-width: 760px)" srcset={src('narrow')} width={narrow.w * SCALE} height={narrow.h * SCALE} />
-        <img
-          src={src('wide')}
-          width={wide.w * SCALE}
-          height={wide.h * SCALE}
-          alt="A woodcut of my desk: my PC with its side panel off and its parts inside, an ultrawide monitor and a ThinkPad."
-          draggable="false"
-        />
-      </picture>
+      {
+        (Object.keys(PAPERS) as Time[]).map((time) => (
+          <picture class={`by-${time}`}>
+            <source media="(max-width: 760px)" srcset={src('narrow', time)} width={narrow.w * SCALE} height={narrow.h * SCALE} />
+            <img
+              src={src('wide', time)}
+              width={wide.w * SCALE}
+              height={wide.h * SCALE}
+              alt="A woodcut of my desk: my PC with its side panel off and its parts inside, an ultrawide monitor and a ThinkPad."
+              draggable="false"
+              loading="lazy"
+            />
+          </picture>
+        ))
+      }
       <canvas aria-hidden="true" hidden></canvas>
       <span class="caption" aria-hidden="true" hidden></span>
     </div>

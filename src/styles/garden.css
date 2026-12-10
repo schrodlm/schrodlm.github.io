@@ -91,15 +91,36 @@
   }
 }
 
+/* A picture drawn for one time of day: a page offers both and shows the one that matches. */
+.by-night {
+  display: none;
+}
+
 @media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme='day']) .by-night {
+    display: revert;
+  }
+
+  :root:not([data-theme='day']) .by-day {
+    display: none;
+  }
+
   /* Pictures drawn by day sit a little dimmer at night. */
-  :root:not([data-theme='day']) :is(.prose img, .plate img) {
+  :root:not([data-theme='day']) :is(.prose img, .plate img):not(.by-night img) {
     filter: brightness(0.86);
   }
 }
 
 @media screen {
-  :root[data-theme='night'] :is(.prose img, .plate img) {
+  :root[data-theme='night'] .by-night {
+    display: revert;
+  }
+
+  :root[data-theme='night'] .by-day {
+    display: none;
+  }
+
+  :root[data-theme='night'] :is(.prose img, .plate img):not(.by-night img) {
     filter: brightness(0.86);
   }
 }
