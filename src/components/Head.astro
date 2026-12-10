@@ -9,11 +9,9 @@ interface Props {
   description: string;
   // False for a page with no address of its own (the 404): no canonical link, and kept out of search.
   canonical?: boolean;
-  // The garden is light; a page drawn at night (clascii's) asks the browser for dark controls.
-  colorScheme?: 'light' | 'dark';
 }
 
-const { title, description, canonical = true, colorScheme = 'light' } = Astro.props;
+const { title, description, canonical = true } = Astro.props;
 const fullTitle = title ? `${title} · ${NAME}` : NAME;
 const canonicalUrl = canonical && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
@@ -21,7 +19,18 @@ const canonicalUrl = canonical && Astro.site ? new URL(Astro.url.pathname, Astro
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content={colorScheme} />
+  <meta name="color-scheme" content="light dark" />
+  <!--
+    Applies the time of day the switch remembers (scripts/time-of-day.ts) before the page is drawn,
+    so it never flashes the other one. A page that is always night sets it itself.
+  -->
+  <script is:inline>
+    try {
+      const root = document.documentElement;
+      const time = localStorage.getItem('time-of-day');
+      if (!root.dataset.theme && (time === 'day' || time === 'night')) root.dataset.theme = time;
+    } catch {}
+  </script>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}

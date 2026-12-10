@@ -4,7 +4,8 @@
 // page still shows the resting frame, the parts list and the links. It draws a frame only while
 // something moves; with reduced motion every action shows its end state straight away.
 import { model, PANEL, PARTS } from './model.ts';
-import { partAt, render, REST, START, VIEWS, type DeskState, type Frame } from './render.ts';
+import { onTimeOfDay, timeOfDay } from '../../scripts/time-of-day.ts';
+import { PAPERS, partAt, render, REST, START, VIEWS, type DeskState, type Frame } from './render.ts';
 
 interface Tween {
   from: number;
@@ -66,7 +67,7 @@ export function mount(root: HTMLElement) {
       if (p >= 1) tweens.delete(k);
     }
     const view = narrow.matches ? VIEWS.narrow : VIEWS.wide;
-    frame = render(st, view);
+    frame = render(st, view, PAPERS[timeOfDay()]);
     if (canvas.width !== view.w || canvas.height !== view.h) { canvas.width = view.w; canvas.height = view.h; }
     ctx!.putImageData(new ImageData(frame.pixels, view.w, view.h), 0, 0);
     canvas.hidden = false;
@@ -187,6 +188,7 @@ export function mount(root: HTMLElement) {
     tween('exp', exploded ? 1 : 0, 1600);
   });
   narrow.addEventListener('change', draw);
+  onTimeOfDay(draw);
 
   for (const el of root.querySelectorAll<HTMLElement>('[data-live]')) el.hidden = false;
   // On load the tower turns into view, then its side panel lifts away.

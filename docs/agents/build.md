@@ -56,8 +56,9 @@ one issue at a time: one issue, one branch, one PR into `main`. Read this,
 - **Calm.** Decoration lives at the edges, never in the text column. Art is
   `aria-hidden`. Every animation stops under `prefers-reduced-motion` and
   shows its resting frame. Pages work without JavaScript.
-- **Light only.** Colours come from the custom properties the page shell
-  defines; don't introduce new ones without adding them there.
+- **Day and night.** Colours come from the custom properties the page shell
+  defines, each with its day and its night value. Don't introduce new ones
+  without adding both there. Print stays by day.
 - **Docs and comments** are written in the owner's voice ("I"), stay generic
   (no counts, versions or private vault details), and use the glossary's
   words. Add new terms to `CONTEXT.md` in the same PR.

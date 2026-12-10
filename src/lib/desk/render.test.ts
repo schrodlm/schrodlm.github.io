@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { model, PARTS } from './model';
-import { partAt, render, REST, START, VIEWS, type Frame } from './render';
+import { PAPERS, partAt, render, REST, START, VIEWS, type Frame } from './render';
 
 const shown = (frame: Frame, key: string) => frame.ids.includes(model.by[key]!.i);
 const centre = (frame: Frame, key: string) => {
@@ -50,6 +50,22 @@ describe('the desk plate', () => {
 
   test('turns with a drag', () => {
     expect(centre(render({ ...REST, dyaw: 0.3 }), 'laptop')).not.toEqual(centre(render(REST), 'laptop'));
+  });
+});
+
+describe('the night plate', () => {
+  const pixel = (frame: Frame, x: number, y: number) => {
+    const at = (y * frame.w + x) * 4;
+    return [...frame.pixels.slice(at, at + 3)];
+  };
+
+  test('is printed on the night ground, with the same parts in the same places', () => {
+    const day = render(REST);
+    const night = render(REST, VIEWS.wide, PAPERS.night);
+    expect(pixel(night, 1, 1)).toEqual(PAPERS.night.ground);
+    expect(pixel(day, 1, 1)).toEqual(PAPERS.day.ground);
+    expect(night.ids).toEqual(day.ids);
+    expect(night.boxes).toEqual(day.boxes);
   });
 });
 

@@ -1,48 +1,53 @@
 /* The garden's palette, type and the frame every page shares. Every colour on the site is one of
-   these custom properties; add a new one here before using it anywhere else. */
+   these custom properties; add a new one here before using it anywhere else. Each garden colour has
+   a day and a night value (scripts/time-of-day.ts decides which). */
 
 :root {
-  /* The ground and the surfaces laid on it. */
-  --sand: #f1ecdf;
-  --sand-deep: #e5ddca;
-  --paper: #f7f2e4;
-  --rule: #d8cfba;
-  /* The soft green under code. */
-  --sage: #e3e8d6;
+  color-scheme: light dark;
 
-  /* Words. Each reads at 4.5:1 or better on sand. */
-  --ink: #1f2b23;
-  --muted: #535f52;
-  --canopy: #2b7349;
-  --river: #1d5a8f;
-  --river-deep: #15466f;
-  --earth: #7a5c42;
-  --bark: #5c4636;
+  /* The ground and the surfaces laid on it. */
+  --sand: light-dark(#f1ecdf, #111a15);
+  --sand-deep: light-dark(#e5ddca, #0b120e);
+  --paper: light-dark(#f7f2e4, #17231c);
+  --rule: light-dark(#d8cfba, #2e4034);
+  /* The soft green under code. */
+  --sage: light-dark(#e3e8d6, #1b2a21);
+
+  /* Words. Each reads at 4.5:1 or better on sand, by day and by night. */
+  --ink: light-dark(#1f2b23, #ece5d3);
+  --muted: light-dark(#535f52, #a3ae9f);
+  --canopy: light-dark(#2b7349, #8fd19e);
+  --river: light-dark(#1d5a8f, #7dbbe3);
+  --river-deep: light-dark(#15466f, #a9d2ee);
+  --earth: light-dark(#7a5c42, #d1ab86);
+  --bark: light-dark(#5c4636, #c4a587);
   /* The jungle colours darkened until they can carry words, for a callout's title and for code,
      where they also read at 4.5:1 or better on sage. */
-  --mango-deep: #6e4e00;
-  --hibiscus-deep: #9e3b29;
-  --lagoon-deep: #235f82;
+  --mango-deep: light-dark(#6e4e00, #e3b341);
+  --hibiscus-deep: light-dark(#9e3b29, #ec8a70);
+  --lagoon-deep: light-dark(#235f82, #7cc4e4);
 
   /* The bright jungle colours, for the art only, never for words. */
-  --fern: #3f8a52;
-  --moss: #5e8e4a;
-  --mango: #a87400;
-  --hibiscus: #c24e39;
-  --orchid: #8a4f98;
-  --lagoon: #2a7099;
-  --rose: #b5476e;
+  --fern: light-dark(#3f8a52, #5fae73);
+  --moss: light-dark(#5e8e4a, #86ad68);
+  --mango: light-dark(#a87400, #e3b341);
+  --hibiscus: light-dark(#c24e39, #ec8a70);
+  --orchid: light-dark(#8a4f98, #c393d6);
+  --lagoon: light-dark(#2a7099, #6cb4dc);
+  --rose: light-dark(#b5476e, #e58aa9);
   /* The quieter tones of the art: stones and stalks in the soil, a bee's wings. */
-  --pebble: #8c7c66;
+  --pebble: light-dark(#8c7c66, #8f8573);
   --wing: #9db4bf;
-  /* The lighter steps of canopy, for charts where more is darker. Marks only, never words. */
-  --sprout: #84b072;
-  --leafage: #55915c;
-  /* The white of the Czech flag on my news link; with hibiscus and river it makes the flag. */
+  /* The fainter steps of canopy, for charts where more is stronger. Marks only, never words. */
+  --sprout: light-dark(#84b072, #2f5e3e);
+  --leafage: light-dark(#55915c, #4f8f5f);
+  /* The Czech flag on my news link, in the day's red and blue by night too. */
   --flag-white: #ffffff;
+  --flag-red: #c24e39;
+  --flag-blue: #1d5a8f;
 
-  /* The jungle at night: clascii's showcase, the one page on a dark ground. Its words read at
-     4.5:1 or better on the night; the rest is for its art only. */
+  /* The jungle at night: clascii's showcase, which is always night. Its words read at 4.5:1 or
+     better on the night; the rest is for its art only. */
   --night: #0e1712;
   --night-ink: #ece5d3;
   --night-muted: #a3ae9f;
@@ -68,6 +73,56 @@
   --frame: 1040px;
   --column: 760px;
   --gutter: 24px;
+}
+
+:root[data-theme='day'] {
+  color-scheme: light;
+}
+
+:root[data-theme='night'] {
+  color-scheme: dark;
+}
+
+/* Print is always by day, as the CV prints. */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+}
+
+/* A picture drawn for one time of day: a page offers both and shows the one that matches. */
+.by-night {
+  display: none;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme='day']) .by-night {
+    display: revert;
+  }
+
+  :root:not([data-theme='day']) .by-day {
+    display: none;
+  }
+
+  /* Pictures drawn by day sit a little dimmer at night. */
+  :root:not([data-theme='day']) :is(.prose img, .plate img):not(.by-night img) {
+    filter: brightness(0.86);
+  }
+}
+
+@media screen {
+  :root[data-theme='night'] .by-night {
+    display: revert;
+  }
+
+  :root[data-theme='night'] .by-day {
+    display: none;
+  }
+
+  :root[data-theme='night'] :is(.prose img, .plate img):not(.by-night img) {
+    filter: brightness(0.86);
+  }
 }
 
 /* Fonts are served by the site, Latin and Latin Extended only (enough for Czech). */

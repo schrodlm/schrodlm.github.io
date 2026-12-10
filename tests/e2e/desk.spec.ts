@@ -21,7 +21,7 @@ test('with reduced motion the desk rests at once: the live plate is the resting 
   await page.goto('/about/');
   await expect(page.locator('.stage canvas')).toBeVisible();
   const same = await page.evaluate(async () => {
-    const img = document.querySelector<HTMLImageElement>('.stage img')!, live = document.querySelector<HTMLCanvasElement>('.stage canvas')!;
+    const img = [...document.querySelectorAll<HTMLImageElement>('.stage img')].find((i) => i.checkVisibility())!, live = document.querySelector<HTMLCanvasElement>('.stage canvas')!;
     await img.decode();
     const still = Object.assign(document.createElement('canvas'), { width: img.naturalWidth, height: img.naturalHeight });
     still.getContext('2d')!.drawImage(img, 0, 0);

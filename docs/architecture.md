@@ -76,6 +76,8 @@ serves at `/assets/img/`.
 |---|---|
 | `astro.config.mjs` | The site's configuration, with the base path from `SITE_BASE` and the markdown pipeline. |
 | `src/lib/site.ts`, `src/layouts/Page.astro` | The frame every page shares, with the **main nav**: the site's sections in order, then my pages beyond it, which never take the base path. |
+| `src/styles/garden.css` | The garden's colours, each by day and by night, and the fonts. |
+| `src/scripts/time-of-day.ts`, `src/components/TimeSwitch.astro` | Whether the site is by day or by **night**, and the **time switch** that changes it. `src/components/Head.astro` applies the remembered choice before the page is drawn. |
 | `src/lib/base-path.ts` | Puts the base path in front of the content's site-absolute links, when there is one. |
 | `src/lib/markdown/` | Renders normalized markdown in the house style: section headings with their trailing vines, callouts, math, figures, embedded PDFs as download buttons, tables, task lists and links to **stubs**, as Sätteri plugins. |
 | `src/components/Prose.astro` | Wraps a page's rendered markdown in the prose styles, `src/styles/prose.css`. |
