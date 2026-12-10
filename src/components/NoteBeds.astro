@@ -1,0 +1,352 @@
+---
+// The notes list in its beds: a search and a board of the beds above, then each bed under its own
+// heading with its notes, their marks and their subtags. Picking a bed on the board narrows the
+// list to it and shows its subtags, which narrow it further. The search and the board need the
+// script, so without it they stay hidden and the list shows every note.
+import type { CollectionEntry } from 'astro:content';
+import Braille from './Braille.astro';
+import SectionHeading from './SectionHeading.astro';
+import { withBase } from '../lib/base-path';
+import { beds, tagName } from '../lib/beds';
+import { pagePath } from '../lib/pages';
+import { drawPageFlower } from '../lib/seedling';
+
+interface Props {
+  notes: CollectionEntry<'notes'>[];
+}
+
+const all = beds(Astro.props.notes);
+const fullest = Math.max(...all.map((bed) => bed.notes.length));
+const href = (note: CollectionEntry<'notes'>) => withBase(pagePath('notes', note.id), import.meta.env.BASE_URL);
+const mark = (note: CollectionEntry<'notes'>) => drawPageFlower('notes', note.id, note.body ?? '', 'mark');
+---
+
+<div class="note-beds" data-note-beds>
+  <div class="controls" hidden>
+    <div class="find">
+      <label for="note-search">find</label>
+      <input id="note-search" type="search" placeholder="a title or a tag" autocomplete="off" />
+    </div>
+    <div class="board" role="group" aria-label="Beds">
+      {
+        all.map((bed) => (
+          <button type="button" class="bed" data-bed={bed.tag} aria-pressed="false">
+            <span>{tagName(bed.tag)}</span>
+            <span class="count">{bed.notes.length}</span>
+            <span class="row" style={`width: ${(bed.notes.length / fullest) * 100}%`} />
+          </button>
+        ))
+      }
+    </div>
+    {
+      all.map((bed) => (
+        <div class="subtags" data-subtags={bed.tag} role="group" aria-label={`Tags in ${tagName(bed.tag)}`} hidden>
+          {bed.subtags.map(({ tag, count }) => (
+            <button type="button" data-tag={tag} aria-pressed="false">
+              #{tagName(tag)} {count}
+            </button>
+          ))}
+        </div>
+      ))
+    }
+    <p class="status">
+      <span data-shown aria-live="polite"></span>
+      <button type="button" class="reset" hidden>show all</button>
+    </p>
+  </div>
+
+  {
+    all.map((bed) => (
+      <section data-bed-group={bed.tag}>
+        <SectionHeading title={tagName(bed.tag)}>
+          <span class="count heading-count" data-count>
+            {bed.notes.length}
+          </span>
+        </SectionHeading>
+        <ul>
+          {bed.notes.map((note) => (
+            <li data-title={note.data.title} data-tags={note.data.tags.join('\n')}>
+              <Braille rows={mark(note)} class="mark" />
+              <a href={href(note)} lang={note.data.lang}>
+                {note.data.title}
+              </a>
+              <span class="tags">{note.data.tags.slice(1).map((tag) => `#${tagName(tag)}`).join(' ')}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p class="none" data-none hidden>Nothing grows under that name yet.</p>
+</div>
+
+<script>
+  import { foundIn, matches } from '../lib/beds';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-note-beds]')) filterable(root);
+
+  function filterable(root: HTMLElement) {
+    const controls = root.querySelector<HTMLElement>('.controls')!;
+    const search = root.querySelector<HTMLInputElement>('input[type="search"]')!;
+    const bedButtons = [...root.querySelectorAll<HTMLButtonElement>('.bed')];
+    const subtagGroups = [...root.querySelectorAll<HTMLElement>('[data-subtags]')];
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-bed-group]')];
+    const shown = root.querySelector<HTMLElement>('[data-shown]')!;
+    const reset = root.querySelector<HTMLButtonElement>('.reset')!;
+    const none = root.querySelector<HTMLElement>('[data-none]')!;
+    const total = root.querySelectorAll('li').length;
+    const picked = { bed: '', tag: '' };
+
+    const press = (button: HTMLButtonElement, on: boolean) => button.setAttribute('aria-pressed', String(on));
+
+    function update() {
+      const query = search.value;
+      for (const button of bedButtons) press(button, button.dataset.bed === picked.bed);
+      for (const group of subtagGroups) {
+        group.hidden = group.dataset.subtags !== picked.bed;
+        for (const button of group.querySelectorAll('button')) press(button, button.dataset.tag === picked.tag);
+      }
+      let count = 0;
+      for (const group of groups) {
+        const inPickedBed = !picked.bed || group.dataset.bedGroup === picked.bed;
+        let inGroup = 0;
+        for (const item of group.querySelectorAll<HTMLLIElement>('li')) {
+          const tags = (item.dataset.tags ?? '').split('\n').filter(Boolean);
+          const title = item.dataset.title ?? '';
+          const show = inPickedBed && (!picked.tag || tags.includes(picked.tag)) && matches(query, title, tags);
+          item.hidden = !show;
+          if (show) {
+            inGroup++;
+            highlight(item.querySelector('a')!, title, query);
+          }
+        }
+        group.hidden = inGroup === 0;
+        group.querySelector('[data-count]')!.textContent = String(inGroup);
+        count += inGroup;
+      }
+      shown.textContent = `${count} of ${total} notes`;
+      reset.hidden = !query && !picked.bed;
+      none.hidden = count > 0;
+    }
+
+    function highlight(link: HTMLAnchorElement, title: string, query: string) {
+      const found = foundIn(query, title);
+      if (!found) {
+        link.textContent = title;
+        return;
+      }
+      const mark = document.createElement('mark');
+      mark.textContent = title.slice(found.start, found.end);
+      link.replaceChildren(title.slice(0, found.start), mark, title.slice(found.end));
+    }
+
+    search.addEventListener('input', update);
+    for (const button of bedButtons)
+      button.addEventListener('click', () => {
+        picked.bed = picked.bed === button.dataset.bed ? '' : (button.dataset.bed ?? '');
+        picked.tag = '';
+        update();
+      });
+    for (const group of subtagGroups)
+      for (const button of group.querySelectorAll('button'))
+        button.addEventListener('click', () => {
+          picked.tag = picked.tag === button.dataset.tag ? '' : (button.dataset.tag ?? '');
+          update();
+        });
+    reset.addEventListener('click', () => {
+      search.value = '';
+      picked.bed = '';
+      picked.tag = '';
+      update();
+      search.focus();
+    });
+
+    update();
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .controls {
+    margin-top: 32px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+
+  .find {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  label {
+    color: var(--canopy);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px var(--mono);
+  }
+
+  input:focus {
+    outline: 2px solid var(--canopy);
+    outline-offset: 1px;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 28px;
+    margin-top: 18px;
+    padding: 14px 0;
+    border-block: 1px solid var(--rule);
+    font-size: 13px;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--canopy);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .bed {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px;
+    padding: 4px 6px;
+    border-radius: 2px;
+    text-align: left;
+  }
+
+  .bed:hover,
+  .bed[aria-pressed='true'] {
+    background: var(--sage);
+  }
+
+  .count {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The bed's length, as a row of seedlings. */
+  .row {
+    grid-column: 1 / -1;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--sprout) 0 4px, transparent 4px 6px);
+  }
+
+  .bed[aria-pressed='true'] .row {
+    background: repeating-linear-gradient(90deg, var(--canopy) 0 4px, transparent 4px 6px);
+  }
+
+  [aria-pressed='true'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .subtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  .subtags[hidden] {
+    display: none;
+  }
+
+  .subtags button {
+    color: var(--muted);
+  }
+
+  .subtags button:hover,
+  .subtags [aria-pressed='true'] {
+    color: var(--ink);
+  }
+
+  .status {
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .reset {
+    margin-left: 8px;
+    color: var(--river);
+    text-decoration: underline;
+  }
+
+  .heading-count {
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+
+  ul {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 2px 16px;
+  }
+
+  li[hidden] {
+    display: none;
+  }
+
+  a {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  /* Made by the script, so it carries no scoping attribute. */
+  a :global(mark) {
+    background: color-mix(in srgb, var(--mango) 30%, transparent);
+    color: inherit;
+  }
+
+  .tags {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .none {
+    margin-top: 28px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .board {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    li {
+      grid-template-columns: 28px minmax(0, 1fr);
+    }
+
+    .tags {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+</style>
