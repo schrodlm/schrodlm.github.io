@@ -10,6 +10,7 @@ import '../styles/garden.css';
 import Head from '../components/Head.astro';
 import NavLabel from '../components/NavLabel.astro';
 import Soil from '../components/Soil.astro';
+import TimeSwitch from '../components/TimeSwitch.astro';
 import { withBase } from '../lib/base-path';
 import { NAME, nav as navFor, type Section } from '../lib/site';
 
@@ -62,6 +63,7 @@ const nav = navFor(section, Astro.url.pathname, import.meta.env.BASE_URL);
                   </li>
                 ))
               }
+              <TimeSwitch />
             </ul>
           </nav>
         </header>
