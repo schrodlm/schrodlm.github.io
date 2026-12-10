@@ -207,16 +207,32 @@ function camera(st: DeskState, view: View) {
 
 const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
-// The plate's paper and rules; the parts' colours come from the garden's (model.ts).
-const SAND = rgb('#F1ECDF'), INK = rgb(INKS.ink), PAPER = rgb('#E6DECB'), DESK_LINE = rgb('#8C7C66'), RULE = rgb('#A99D84');
+// The parts' colours come from the garden's (model.ts) and are toned toward the day's sand, by night
+// too, so at night the desk reads as lit on a dark plate.
+const SAND = rgb('#F1ECDF'), INK = rgb(INKS.ink);
+
+/** The plate a frame is printed on: its ground, the grain in it, the desk's edge and the rules. */
+export interface Paper {
+  ground: RGB;
+  grain: RGB;
+  deskLine: RGB;
+  rule: RGB;
+}
+
+/** The plate by day, and by night on garden.css's night --sand, --paper and --pebble. */
+export const PAPERS = {
+  day: { ground: SAND, grain: rgb('#E6DECB'), deskLine: rgb('#8C7C66'), rule: rgb('#A99D84') },
+  night: { ground: rgb('#111A15'), grain: rgb('#17231C'), deskLine: rgb('#8F8573'), rule: rgb('#4A5E50') },
+} as const satisfies Record<string, Paper>;
+export type Time = keyof typeof PAPERS;
 const FIX = [INKS.ink, '#EFE8D6', INKS.canopy, INKS.hibiscus, INKS.fern, '#A99D84', INKS.mango].map(rgb);
 /** The sun, from the upper left and in front. */
 const SUN = ((s: Vec) => { const l = Math.hypot(...s); return s.map((x) => x / l) as Vec; })([-0.42, 0.74, 0.56]);
 /** The drawing keeps this many cells inside the plate's edge, within its rules. */
 const IN = 9;
 
-/** Draws the desk in a state, framed by a view. */
-export function render(st: DeskState, view: View = VIEWS.wide): Frame {
+/** Draws the desk in a state, framed by a view, on a plate by day or by night. */
+export function render(st: DeskState, view: View = VIEWS.wide, paper: Paper = PAPERS.day): Frame {
   const { parts, by } = model, W = view.w, H = view.h, N = W * H;
   const zb = new Float32Array(N).fill(1e9), pid = new Int16Array(N).fill(-1), gid = new Int32Array(N).fill(-1);
   const sh = new Float32Array(N), mk = new Uint8Array(N), ori = new Uint8Array(N), pol = new Int32Array(N).fill(-1);
@@ -338,8 +354,8 @@ export function render(st: DeskState, view: View = VIEWS.wide): Frame {
   const img = new Uint8ClampedArray(N * 4);
   const put = (i: number, c: RGB) => { img[i * 4] = c[0]; img[i * 4 + 1] = c[1]; img[i * 4 + 2] = c[2]; img[i * 4 + 3] = 255; };
   const grain = rng('desk-paper');
-  for (let i = 0; i < N; i++) put(i, SAND);
-  for (let k = 0; k < N * 0.012; k++) put(Math.floor(grain() * N), PAPER);
+  for (let i = 0; i < N; i++) put(i, paper.ground);
+  for (let k = 0; k < N * 0.012; k++) put(Math.floor(grain() * N), paper.grain);
   const boxes: Frame['boxes'] = {};
   for (let i = 0; i < N; i++) {
     const p = pid[i]!;
@@ -360,7 +376,7 @@ export function render(st: DeskState, view: View = VIEWS.wide): Frame {
     else if (m === 2) c = P.on ? SAND : P.ramp[0];
     else if (m === 3) c = P.accent;
     else if (m >= 10) c = FIX[m - 10]!;
-    if (part.key === 'desk' && sh[i]! > 0.8) c = m === 5 ? ((x + y) % 3 === 0 ? P.ramp[2] : (x - y + 4096) % 6 === 0 ? P.ramp[1] : SAND) : m === 1 ? P.ramp[1] : SAND;
+    if (part.key === 'desk' && sh[i]! > 0.8) c = m === 5 ? ((x + y) % 3 === 0 ? P.ramp[2] : (x - y + 4096) % 6 === 0 ? P.ramp[1] : paper.ground) : m === 1 ? P.ramp[1] : paper.ground;
     put(i, c);
     if (part.pick) {
       const bb = (boxes[part.key] ??= [x, y, x, y]);
@@ -383,7 +399,7 @@ export function render(st: DeskState, view: View = VIEWS.wide): Frame {
       if (q !== p) { if (q < 0 || zb[i]! <= zb[j]!) { edge = true; break; } }
       else if (n < 2 && !parts[p]!.soft && zb[i]! <= zb[j]! + 6) { edge = true; break; }
     }
-    if (edge) put(i, parts[p]!.key === 'desk' ? DESK_LINE : pals[p]!.line);
+    if (edge) put(i, parts[p]!.key === 'desk' ? paper.deskLine : pals[p]!.line);
   }
   // The lit part glows: a stippled ring of its light ink round its outline.
   if (hot && by[hot]) {
@@ -413,17 +429,17 @@ export function render(st: DeskState, view: View = VIEWS.wide): Frame {
         const x = Math.round(a.x + (b.x - a.x) * s / n), y = Math.round(a.y + (b.y - a.y) * s / n), z = a.z + (b.z - a.z) * s / n;
         if (x < IN || y < IN || x >= W - IN || y >= H - IN) continue;
         const i = y * W + x, q = pid[i]!;
-        if (q < 0 || zb[i]! > z - 4 || q === by.desk!.i) put(i, DESK_LINE);
+        if (q < 0 || zb[i]! > z - 4 || q === by.desk!.i) put(i, paper.deskLine);
       }
     }
   }
   // The plate mark: a double rule, the inner one dotted, and a small bloom in each corner.
   const m1 = 3, m2 = 6;
   const set = (x: number, y: number, c: RGB) => put(y * W + x, c);
-  for (let x = m1; x < W - m1; x++) { set(x, m1, RULE); set(x, H - 1 - m1, RULE); }
-  for (let y = m1; y < H - m1; y++) { set(m1, y, RULE); set(W - 1 - m1, y, RULE); }
-  for (let x = m2; x < W - m2; x += 2) { set(x, m2, RULE); set(x, H - 1 - m2, RULE); }
-  for (let y = m2; y < H - m2; y += 2) { set(m2, y, RULE); set(W - 1 - m2, y, RULE); }
+  for (let x = m1; x < W - m1; x++) { set(x, m1, paper.rule); set(x, H - 1 - m1, paper.rule); }
+  for (let y = m1; y < H - m1; y++) { set(m1, y, paper.rule); set(W - 1 - m1, y, paper.rule); }
+  for (let x = m2; x < W - m2; x += 2) { set(x, m2, paper.rule); set(x, H - 1 - m2, paper.rule); }
+  for (let y = m2; y < H - m2; y += 2) { set(m2, y, paper.rule); set(W - 1 - m2, y, paper.rule); }
   for (const [cx, cy] of [[m1, m1], [W - 1 - m1, m1], [m1, H - 1 - m1], [W - 1 - m1, H - 1 - m1]] as const)
     for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const) set(cx + dx, cy + dy, rgb(dx || dy ? INKS.hibiscus : INKS.mango));
 
