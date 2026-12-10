@@ -146,6 +146,23 @@ materials; a course with materials has a page even before I review it.
 _Avoid_: attachment, homework (only one kind of material), note (notes stand
 alone)
 
+**State exam**:
+A university's state exam as I prepared for it with classmates: its question
+sets and their questions, in Czech, reached from the top of the university
+page. Its page lists every question in one table that filters by set, course
+and author.
+_Avoid_: státnice (the address and the page's own word), finals
+
+**Question set**:
+One part of a state exam, such as the common part or a specialization, with
+its code, its name and its questions.
+_Avoid_: okruh (the vault's word), topic list
+
+**Question**:
+One question of a question set: its topic as the exam states it, who wrote the
+answer and who checked it, and the answer.
+_Avoid_: material (a material belongs to a course), note (notes stand alone)
+
 **Rating**:
 A course's score for its difficulty, its usefulness or its teaching, from 1
 to 5 in half steps. A course has all three with its worth-it verdict, or none
@@ -353,5 +370,7 @@ _Avoid_: canvas, stage, preview (that is a branch's site with real content)
   its **field journal**.
 - A **course** belongs to one university, whose **university page** links it,
   and has three **ratings** or none, and any number of **materials**.
+- A **question set** belongs to one university, whose **state exam** it is part
+  of, and has any number of **questions**.
 - Every **post** and **note** grows one **flower** from its **seed**; the
   **herbarium** shows each as a **specimen**, and the **garden** shows the posts.

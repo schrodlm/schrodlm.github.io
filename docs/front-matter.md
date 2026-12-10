@@ -240,6 +240,68 @@ lang: en
 # Measuring an Invented Clock
 ```
 
+## Question sets
+
+A question set is a file at the top of `state-exams/`, one part of a
+university's state exam. Its file title is its code, such as `BI-SPOL.21`, and
+its text is the intro above its questions. The set's page is at
+`/universities/<university>/statnice/<set>/`, and the university's page opens
+with its sets. All the state-exam pages are in Czech.
+
+| Field | Form | Required | Notes |
+|---|---|---|---|
+| `name` | text | yes | What the set covers, shown beside its code. |
+| `university` | slug | yes | The university whose state exam it is. |
+| `order` | whole number from 1 | yes | Where the set stands among the university's sets. |
+
+```yaml
+---
+title: FEX-SPOL.1
+lang: cs
+name: společná část
+university: example-university
+order: 1
+---
+```
+
+## Questions
+
+A question is a file in a folder of `state-exams/` named like its set:
+`state-exams/fex-spol1/fex-spol1-2.md` is question 2 of
+`state-exams/fex-spol1.md`. Its file name ends with its number, and the set
+lists its questions by that number. A folder that names no set fails the build,
+and so do a question deeper than its set's folder and a file name without a
+number. The question's page is at
+`/universities/<university>/statnice/<set>/<question>/`. Its text opens with a
+`# heading`, which the page's own title replaces, then a quote of the topic as
+the exam states it, which becomes the topic shown above the answer and in the
+table of questions.
+
+| Field | Form | Required | Notes |
+|---|---|---|---|
+| `okruh` | text | yes | The set's code. Accepted and not used, since the folder says which set it is. |
+| `predmet` | text, or a list of text | yes | The course or courses the question draws on. |
+| `autor` | list of names | yes | Who wrote the answer. |
+| `reviewer` | list of names | no | Who checked it. Left empty, it means nobody yet. |
+| `priorita` | number | no | My own study notes. Accepted and never shown. |
+| `naucenost` | number | no | My own study notes. Accepted and never shown. |
+
+```yaml
+---
+title: FEX-SPOL.1-2
+lang: cs
+okruh: FEX-SPOL.1
+predmet: FEX-PUD.1
+autor:
+- Petr Vzorový
+reviewer:
+- Jana Ukázková
+---
+# FEX-SPOL.1-2
+
+> Půda a její vrstvy: ornice, podorničí a matečná hornina.
+```
+
 ## Universities
 
 The body is my text about the place. Its courses are grouped by their own
