@@ -41,7 +41,7 @@ const stop = (projectName: string) => (/[.:!?]$/.test(projectName) ? '' : '.');
       </ul>
     </header>
     <div class="cv-summary"><Content /></div>
-    <p class="cv-download"><a href={withBase('/cv/cv.pdf', import.meta.env.BASE_URL)}>Download PDF ↓</a></p>
+    <p class="cv-download"><a class="download-button" href={withBase('/cv/cv.pdf', import.meta.env.BASE_URL)}>Download PDF ↓</a></p>
     <LamplitDesk />
 
     {

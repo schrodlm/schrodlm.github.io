@@ -156,6 +156,25 @@ a:hover {
   color: var(--river-deep);
 }
 
+/* A link that hands over a file, such as the CV's PDF, drawn as a small raised button. */
+.download-button {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--rule);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.download-button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
 /* Headings are set in Plex. A page's title is ink, section headings and subheadings canopy;
    section headings trail a vine (below), subheadings stay plain. */
 h1,
