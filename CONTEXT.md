@@ -105,6 +105,12 @@ One self-contained piece of knowledge, usually a single concept, linked to
 other notes.
 _Avoid_: article, page, entry, post
 
+**Bed**:
+A note's subject, named by its first tag. Its other tags are its subtags. The
+notes list shows the notes bed by bed, and a note with no tag is in the
+untagged bed.
+_Avoid_: category, section (that is the main nav's)
+
 **Stub**:
 A note that exists so others can link to it, with no body written yet. It is
 published like any other note.
