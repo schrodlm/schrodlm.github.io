@@ -1,6 +1,6 @@
 /* The garden's palette, type and the frame every page shares. Every colour on the site is one of
    these custom properties; add a new one here before using it anywhere else. Each garden colour has
-   a day and a night value, and the reader's system decides which. */
+   a day and a night value (scripts/time-of-day.ts decides which). */
 
 :root {
   color-scheme: light dark;

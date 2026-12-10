@@ -1,0 +1,39 @@
+---
+// The nav's last entry, the switch between day and night, named for the time it switches to:
+// [night] by day. It needs the script, so it stays hidden without it, and the system decides alone.
+---
+
+<li data-time-switch hidden><button type="button" class="time-switch"></button></li>
+
+<script>
+  import { onTimeOfDay, setTimeOfDay, timeOfDay, type Time } from '../scripts/time-of-day';
+
+  const other = (time: Time): Time => (time === 'day' ? 'night' : 'day');
+
+  for (const item of document.querySelectorAll<HTMLLIElement>('[data-time-switch]')) {
+    const button = item.querySelector('button')!;
+    const draw = (time: Time) => {
+      button.textContent = `[${other(time)}]`;
+      button.setAttribute('aria-label', `Switch to ${other(time)}`);
+    };
+    button.addEventListener('click', () => setTimeOfDay(other(timeOfDay())));
+    onTimeOfDay(draw);
+    draw(timeOfDay());
+    item.hidden = false;
+  }
+</script>
+
+<style>
+  .time-switch {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--canopy);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .time-switch:hover {
+    text-decoration: underline;
+  }
+</style>
