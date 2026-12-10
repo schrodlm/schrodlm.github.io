@@ -71,6 +71,16 @@ test('a course without a review has no page', async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
+test('a course lists its materials in order, each linked to its page', async ({ page }) => {
+  await page.goto('/courses/fex101-sample-course/');
+  const materials = page.locator('#materials li');
+  await expect(materials).toHaveText([/^01\s*Measuring an Invented Clock\s*en$/, /^02\s*FEX101 02 exam prep\s*cs$/]);
+  await expect(page.getByRole('link', { name: 'Measuring an Invented Clock' })).toHaveAttribute(
+    'href',
+    '/courses/fex101-sample-course/fex101-01-first-homework/',
+  );
+});
+
 test('a material is titled by its opening heading and leads back to its course', async ({ page }) => {
   await page.goto('/courses/fex101-sample-course/fex101-01-first-homework/');
   const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
@@ -94,4 +104,12 @@ test('a material without an opening heading keeps its file title and its own lan
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('FEX101 02 exam prep');
   await expect(page.locator('html')).toHaveAttribute('lang', 'cs');
   await expect(page.getByRole('navigation', { name: 'Materials' })).toContainText('last material');
+});
+
+test('a course with materials but no review has a page that says so', async ({ page }) => {
+  await page.goto('/courses/fex104-materials-only/');
+  await expect(page.getByText('No review yet.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Notes Before Any Review' })).toBeVisible();
+  await page.goto('/universities/example-university/');
+  await expect(page.getByRole('link', { name: 'Materials only' })).toHaveAttribute('href', '/courses/fex104-materials-only/');
 });
