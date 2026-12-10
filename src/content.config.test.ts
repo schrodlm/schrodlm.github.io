@@ -117,6 +117,16 @@ describe('the schemas', () => {
     expect(await issues('courses', unrated)).toEqual([]);
   });
 
+  test('read a question for one course as a list of one', async () => {
+    const result = await parse('questions', { ...valid.questions, predmet: 'FEX-ZAH.1' });
+    expect(result.data).toMatchObject({ predmet: ['FEX-ZAH.1'] });
+  });
+
+  test('read a question nobody checked yet, left empty in Obsidian, as no reviewers', async () => {
+    const result = await parse('questions', { ...valid.questions, reviewer: null });
+    expect(result.data).toMatchObject({ reviewer: [] });
+  });
+
   test('turn a project slug into a reference', async () => {
     const result = await parse('posts', valid.posts);
     expect(result.data).toMatchObject({ project: { collection: 'projects', id: 'sample-project' } });
@@ -155,6 +165,13 @@ describe('the schemas', () => {
     ['courses', { ratings: { ...valid.courses.ratings, usefulness: 0.5 } }, 'ratings.usefulness: must be from 1 to 5 in half steps'],
     ['courses', { ratings: { difficulty: 3, usefulness: 3, teaching: 3 } }, 'ratings.worth_it: is required'],
     ['courses', { course_page: 'example.com' }, 'course_page: must be a web address'],
+    ['questionSets', { university: 'nowhere' }, 'university: names "nowhere", but there is no universities/nowhere.md'],
+    ['questionSets', { name: undefined }, 'name: is required'],
+    ['questionSets', { order: 0 }, 'order: must be 1 or more'],
+    ['questions', { predmet: [] }, 'predmet: must name at least one course'],
+    ['questions', { autor: [] }, 'autor: must name at least one author'],
+    ['questions', { autor: 'Jana Ukázková' }, 'autor: must be a list of names'],
+    ['questions', { priorita: 'high' }, 'priorita: must be a number'],
     ['universities', { short_name: undefined }, 'short_name: is required'],
     ['cv', { contacts: { phone: '+000 000 000' } }, 'contacts.phone: is not allowed'],
     ['cv', { contacts: { mastodon: 'https://example.com' } }, 'contacts.mastodon: is not a field contacts takes'],
@@ -239,6 +256,38 @@ describe('a build of broken content', () => {
       const error = syncError(content);
       expect(error.message).toContain('fex999-no-such-course/notes.md');
       expect(error.message).toContain('a material sits in a folder named like its course, but there is no such course');
+    } finally {
+      rmSync(content, { recursive: true, force: true });
+    }
+  }, 60_000);
+
+  test('fails when a question\'s file name does not end with its number', () => {
+    const content = mkdtempSync(join(tmpdir(), 'content-'));
+    try {
+      cpSync('tests/fixtures/content', content, { recursive: true });
+      writeFileSync(
+        join(content, 'state-exams/fex-spol1/fex-spol1-notes.md'),
+        '---\ntitle: Notes\nokruh: FEX-SPOL.1\npredmet: FEX-ZAH.1\nautor: [Jana Ukázková]\n---\nText.\n',
+      );
+
+      const error = syncError(content);
+      expect(error.message).toContain('fex-spol1/fex-spol1-notes.md');
+      expect(error.message).toContain("a question's file name ends with its number");
+    } finally {
+      rmSync(content, { recursive: true, force: true });
+    }
+  }, 60_000);
+
+  test('fails when two questions of a set have the same number', () => {
+    const content = mkdtempSync(join(tmpdir(), 'content-'));
+    try {
+      cpSync('tests/fixtures/content', content, { recursive: true });
+      const first = join(content, 'state-exams/fex-spol1/fex-spol1-2.md');
+      writeFileSync(join(content, 'state-exams/fex-spol1/fex-spol1-02.md'), readFileSync(first, 'utf8'));
+
+      const error = syncError(content);
+      expect(error.message).toContain('fex-spol1/fex-spol1-02.md');
+      expect(error.message).toContain('two questions of a set have the same number');
     } finally {
       rmSync(content, { recursive: true, force: true });
     }
