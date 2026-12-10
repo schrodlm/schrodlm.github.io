@@ -30,6 +30,13 @@ test.describe('on a dark system', () => {
     await expect(page).toHaveScreenshot('note-night.png', { fullPage: true });
   });
 
+  test('the desk is printed by night', async ({ page }) => {
+    await page.goto('/about/');
+    await expect(page.locator('.desk .by-night img')).toBeVisible();
+    await expect(page.locator('.desk .by-day img')).toBeHidden();
+    await expect(page.locator('.desk .by-night img')).toHaveAttribute('src', '/about/desk-wide-night.png');
+  });
+
   test('clascii stays the night jungle whatever the switch chose', async ({ page }) => {
     await page.goto('/');
     await timeSwitch(page).click();
