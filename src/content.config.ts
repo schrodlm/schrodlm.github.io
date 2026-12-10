@@ -205,8 +205,9 @@ const materials = defineCollection({
   schema: strict({ ...pageFields, date: isoDate.optional() }, 'a material'),
 });
 
+// A university is a file at the top of universities/, so its slug is one step of its address.
 const universities = defineCollection({
-  loader: pages('universities'),
+  loader: pages('universities', '*.md'),
   schema: strict({ ...pageFields, short_name: text }, 'a university'),
 });
 
