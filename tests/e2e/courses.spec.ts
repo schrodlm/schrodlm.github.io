@@ -70,3 +70,28 @@ test('a course without a review has no page', async ({ page }) => {
   const response = await page.goto('/courses/fex102-unrated-course/');
   expect(response?.status()).toBe(404);
 });
+
+test('a material is titled by its opening heading and leads back to its course', async ({ page }) => {
+  await page.goto('/courses/fex101-sample-course/fex101-01-first-homework/');
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  await expect(breadcrumb).toHaveText('courses / FEX / FEX101 / materials');
+  await expect(breadcrumb.getByRole('link', { name: 'materials' })).toHaveAttribute('href', '/courses/fex101-sample-course/#materials');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Measuring an Invented Clock');
+  await expect(page.getByRole('heading', { name: 'Measuring an Invented Clock' })).toHaveCount(1);
+  await expect(page.getByText('material for FEX101 Sample course · 1 of 2')).toBeVisible();
+  const pager = page.getByRole('navigation', { name: 'Materials' });
+  await expect(pager).toContainText('first material');
+  await expect(pager.getByRole('link', { name: 'FEX101 02 exam prep →' })).toHaveAttribute(
+    'href',
+    '/courses/fex101-sample-course/fex101-02-exam-prep/',
+  );
+  await settled(page);
+  await expect(page).toHaveScreenshot('material.png', { fullPage: true });
+});
+
+test('a material without an opening heading keeps its file title and its own language', async ({ page }) => {
+  await page.goto('/courses/fex101-sample-course/fex101-02-exam-prep/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('FEX101 02 exam prep');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'cs');
+  await expect(page.getByRole('navigation', { name: 'Materials' })).toContainText('last material');
+});
