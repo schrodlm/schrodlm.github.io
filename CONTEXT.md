@@ -59,9 +59,10 @@ _Avoid_: admonition, alert
 
 **Collection**:
 One kind of content, read from its own folder and held to its own schema:
-notes, posts, projects, devlogs, courses and universities, and the CV, the
-About page and the intros. Notes, posts, projects and courses each have a
-section of the site. Each maps to one vault folder.
+notes, posts, projects, devlogs, courses, materials and universities, and the
+CV, the About page and the intros. Notes, posts, projects and courses each
+have a section of the site. Each maps to one vault folder, except materials,
+which share the courses' folder, one subfolder per course.
 _Avoid_: category, section, type
 
 **Main nav**:
@@ -137,6 +138,13 @@ _Avoid_: timeline, pager, progress bar
 A review of one university course I took: when, where, how hard, how
 useful, whether it was worth it, and the materials I made for it.
 _Avoid_: subject, class, předmět
+
+**Material**:
+Something I made for a course, such as a homework write-up, an experiment or
+exam prep, on a page of its own below the course's. A course lists its
+materials; a course with materials has a page even before I review it.
+_Avoid_: attachment, homework (only one kind of material), note (notes stand
+alone)
 
 **Rating**:
 A course's score for its difficulty, its usefulness or its teaching, from 1
@@ -344,6 +352,6 @@ _Avoid_: canvas, stage, preview (that is a branch's site with real content)
 - A **devlog** belongs to exactly one **project**; a project's devlogs make
   its **field journal**.
 - A **course** belongs to one university, whose **university page** links it,
-  and has three **ratings** or none.
+  and has three **ratings** or none, and any number of **materials**.
 - Every **post** and **note** grows one **flower** from its **seed**; the
   **herbarium** shows each as a **specimen**, and the **garden** shows the posts.
