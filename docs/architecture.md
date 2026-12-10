@@ -89,7 +89,8 @@ serves at `/assets/img/`.
 | `src/pages/feed.xml.ts` | The RSS feed of the posts at `/feed.xml`, written by `src/lib/feed.ts`. |
 | `src/lib/content-images.ts` | Serves the images and PDFs the content embeds at `/assets/img/`, from the dev server and in the build. |
 | `src/pages/courses/` | The **courses home** at `/courses/`, each course with a review or materials at `/courses/<slug>/`, and each **material** at `/courses/<course>/<material>/`. |
-| `src/pages/universities/` | Each **university page** at `/universities/<slug>/`, under its building's plate. |
+| `src/pages/universities/` | Each **university page** at `/universities/<slug>/`, under its building's plate, and a university's **state exam** at `/universities/<slug>/statnice/`, with each **question set** and **question** below it. |
+| `src/lib/state-exams.ts`, `src/components/QuestionTable.astro` | What the state-exam pages work out from the content: a set's questions in order, a question's number and topic, Czech counts, and the table of questions with its filters. |
 | `src/lib/courses.ts`, `src/lib/leading-heading.ts` | What the course pages work out from the content: a course's name without its code, its **meters**, the order of the lists, which materials are a course's own, and a material's title from the heading it opens with. |
 | `src/pages/projects/`, `src/pages/devlogs/` | The projects list at `/projects/`, each project's page at `/projects/<slug>/`, and each devlog at `/devlogs/<slug>/`. |
 | `src/lib/projects.ts`, `src/lib/devlog.ts` | A project's milestone stages, sessions and **field journal**; a devlog's rendered HTML cut into its sections. |

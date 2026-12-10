@@ -1,28 +1,37 @@
 ---
 // A university's page at /universities/<its path>/: its building as a front-on plate, its name, my
-// text about it, then its courses by academic year and semester. The list is built from each
+// text about it, then its courses by academic year and semester. A university with question sets
+// opens with its state exam, in Czech like the pages it leads to. The list is built from each
 // course's own university, year and semester. A course without a review is listed without a link.
 import { getCollection, render } from 'astro:content';
-import Page from '../../layouts/Page.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import Plate from '../../components/Plate.astro';
-import Prose from '../../components/Prose.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
-import Verdict from '../../components/Verdict.astro';
-import CourseName from '../../components/CourseName.astro';
-import { byYearAndSemester, compactScores, courseFacts } from '../../lib/courses';
-import { universityPlate } from '../../lib/plates';
+import { withBase } from '../../../lib/base-path';
+import Page from '../../../layouts/Page.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Plate from '../../../components/Plate.astro';
+import Prose from '../../../components/Prose.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import Verdict from '../../../components/Verdict.astro';
+import CourseName from '../../../components/CourseName.astro';
+import { byYearAndSemester, compactScores, courseFacts } from '../../../lib/courses';
+import { universityPlate } from '../../../lib/plates';
+import { czechCount, questionSetHref, questionsOf, QUESTIONS, setsOf, stateExamHref } from '../../../lib/state-exams';
 
 export async function getStaticPaths() {
   const universities = await getCollection('universities');
   const courses = await getCollection('courses');
+  const sets = await getCollection('questionSets');
+  const questions = await getCollection('questions');
   return universities.map((university) => ({
     params: { university: university.id },
-    props: { university, courses: courses.filter((course) => course.data.university.id === university.id) },
+    props: {
+      university,
+      courses: courses.filter((course) => course.data.university.id === university.id),
+      sets: setsOf(university.id, sets).map((set) => ({ set, questions: questionsOf(set.id, questions).length })),
+    },
   }));
 }
 
-const { university, courses } = Astro.props;
+const { university, courses, sets } = Astro.props;
 const { title, lang, short_name } = university.data;
 const { Content } = await render(university);
 const years = byYearAndSemester(courses);
@@ -36,6 +45,27 @@ const years = byYearAndSemester(courses);
   <h1>{short_name}</h1>
   <p class="full-name" lang={lang}>{title}</p>
   <p class="facts">{courseFacts(courses)}</p>
+
+  {
+    sets.length > 0 && (
+      <section class="state-exam" lang="cs" aria-labelledby="statnice">
+        <h2 id="statnice">Státnice</h2>
+        <p>Zápisky ke státní závěrečné zkoušce. U každé otázky je, kdo ji vypracoval a kdo ji kontroloval.</p>
+        <ul>
+          {sets.map(({ set, questions }) => (
+            <li>
+              <a href={withBase(questionSetHref(university.id, set.id), import.meta.env.BASE_URL)}>{set.data.title}</a>
+              <span>{set.data.name}</span>
+              <span>{czechCount(questions, QUESTIONS)}</span>
+            </li>
+          ))}
+        </ul>
+        <a class="all" href={withBase(stateExamHref(university.id), import.meta.env.BASE_URL)}>
+          všechny otázky →
+        </a>
+      </section>
+    )
+  }
 
   <div lang={lang}>
     <Prose><Content /></Prose>
@@ -109,6 +139,50 @@ const years = byYearAndSemester(courses);
   .note {
     margin: -4px 0 0;
     font-size: 12px;
+  }
+
+  .state-exam {
+    margin: 0 0 30px;
+    padding: 16px 18px;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--canopy);
+    background: var(--paper);
+  }
+
+  .state-exam h2 {
+    margin: 0 0 4px;
+    font-family: var(--mono);
+    font-size: 22px;
+  }
+
+  .state-exam p {
+    margin: 0 0 10px;
+  }
+
+  .state-exam ul {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+
+  .state-exam li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .state-exam li span {
+    color: var(--muted);
+  }
+
+  .all {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
   }
 
   .none {

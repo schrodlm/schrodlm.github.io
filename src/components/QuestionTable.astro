@@ -1,0 +1,300 @@
+---
+// The state-exam questions as one dense table: number, topic, course and author, in Czech. Above
+// it, chips filter the rows by set, course or author. Without JavaScript the chips stay hidden and
+// every question is listed. A question for two courses, or by two authors, is found under each.
+import { withBase } from '../lib/base-path';
+import type { QuestionRow } from '../lib/state-exams';
+
+type Filter = 'okruh' | 'predmet' | 'autor';
+
+interface Props {
+  rows: QuestionRow[];
+  filters: Filter[];
+  // A table of one set's questions leaves out the set's code before each number.
+  showSet: boolean;
+}
+
+const LABELS: Record<Filter, string> = { okruh: 'okruh', predmet: 'předmět', autor: 'vypracoval' };
+
+const { rows, filters, showSet } = Astro.props;
+---
+
+<div class="question-table" data-question-table>
+  <div class="filters" hidden>
+    {
+      filters.map((key) => (
+        <div class="group" data-filter={key}>
+          <span class="label">{LABELS[key]}</span>
+          <div class="chips" />
+        </div>
+      ))
+    }
+  </div>
+  <p class="count" aria-live="polite" hidden></p>
+  <table>
+    <thead>
+      <tr><th>otázka</th><th>téma</th><th>předmět</th><th>vypracoval</th></tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr data-okruh={row.set} data-predmet={row.courses.join('\n')} data-autor={row.authors.join('\n')}>
+            <td class="number">
+              {showSet && <span class="set">{row.set} </span>}
+              <b>{row.number}</b>
+            </td>
+            <td class="topic">
+              <a href={withBase(row.href, import.meta.env.BASE_URL)} title={row.topic}>{row.topic}</a>
+            </td>
+            <td class="courses">{row.courses.map((course) => <span>{course}</span>)}</td>
+            <td class="authors">{row.authors.map((author) => <span>{author}</span>)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<script>
+  // Each row carries its set, courses and authors as data attributes, one value per line. A chip
+  // narrows the rows to that value. The count beside a chip is how many rows it would leave, given
+  // the chips picked in the other groups.
+  for (const table of document.querySelectorAll<HTMLElement>('[data-question-table]')) filterable(table);
+
+  function filterable(table: HTMLElement) {
+    const filters = table.querySelector<HTMLElement>('.filters');
+    const count = table.querySelector<HTMLElement>('.count');
+    if (!filters || !count) return;
+    const rows = [...table.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const picked = new Map<string, string>();
+
+    const valuesOf = (row: HTMLTableRowElement, key: string) => (row.dataset[key] ?? '').split('\n').filter(Boolean);
+    const shows = (row: HTMLTableRowElement, skip?: string) =>
+      [...picked].every(([key, value]) => key === skip || valuesOf(row, key).includes(value));
+
+    // The chips are made once and only change state, so a chip picked from the keyboard keeps
+    // focus. They keep one order: sets and courses as the table lists them, authors by how many
+    // questions they wrote. `vše`, with no value, drops the group's filter.
+    const chips: { key: string; value: string; button: HTMLButtonElement; tally: HTMLElement }[] = [];
+    for (const group of filters.querySelectorAll<HTMLElement>('[data-filter]')) {
+      const key = group.dataset.filter ?? '';
+      const all = rows.flatMap((row) => valuesOf(row, key));
+      const often = (value: string) => all.filter((other) => other === value).length;
+      const distinct = [...new Set(all)];
+      const values = key === 'autor' ? distinct.sort((a, b) => often(b) - often(a)) : distinct;
+      for (const value of ['', ...values]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'chip';
+        const tally = document.createElement('i');
+        button.append(`${value || 'vše'} `, tally);
+        button.addEventListener('click', () => {
+          if (value) picked.set(key, value);
+          else picked.delete(key);
+          draw();
+        });
+        group.querySelector('.chips')?.append(button);
+        chips.push({ key, value, button, tally });
+      }
+    }
+
+    const draw = () => {
+      for (const { key, value, button, tally } of chips) {
+        const candidates = rows.filter((row) => shows(row, key));
+        const matching = value ? candidates.filter((row) => valuesOf(row, key).includes(value)).length : candidates.length;
+        const pressed = (picked.get(key) ?? '') === value;
+        button.setAttribute('aria-pressed', String(pressed));
+        button.disabled = matching === 0 && !pressed;
+        tally.textContent = String(matching);
+      }
+      let shown = 0;
+      for (const row of rows) {
+        row.hidden = !shows(row);
+        if (!row.hidden) shown += 1;
+      }
+      count.textContent = `zobrazeno ${shown} z ${rows.length}`;
+    };
+
+    filters.hidden = false;
+    count.hidden = false;
+    draw();
+  }
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 12px 0;
+    border-block: 1px solid var(--rule);
+  }
+
+  /* The script shows the chips. Without it they would be empty, so they stay hidden. */
+  .filters[hidden] {
+    display: none;
+  }
+
+  .group {
+    display: grid;
+    grid-template-columns: 7em minmax(0, 1fr);
+    gap: 6px;
+    align-items: baseline;
+  }
+
+  .label,
+  .count {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .chips :global(.chip) {
+    padding: 3px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .chips :global(.chip:hover:not(:disabled)) {
+    border-color: var(--canopy);
+  }
+
+  .chips :global(.chip[aria-pressed='true']) {
+    border-color: var(--canopy);
+    background: var(--canopy);
+    color: var(--sand);
+  }
+
+  .chips :global(.chip:disabled) {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .chips :global(.chip i) {
+    font-style: normal;
+    opacity: 0.7;
+  }
+
+  .count {
+    margin: 0 0 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  th {
+    padding: 4px 8px 6px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    font-weight: 400;
+    text-align: left;
+  }
+
+  td {
+    padding: 8px 8px 8px 0;
+    border-bottom: 1px dashed var(--rule);
+    vertical-align: top;
+  }
+
+  tr[hidden] {
+    display: none;
+  }
+
+  .number,
+  .courses,
+  .authors {
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .number b {
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .courses span,
+  .authors span {
+    display: block;
+  }
+
+  /* The topic is cut at two lines. Its full wording is the link's title and the question's page. */
+  .topic a {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .topic a:hover {
+    color: var(--canopy);
+    text-decoration: underline;
+  }
+
+  /* On a phone each row stacks: the number, the topic across the whole width, then the course
+     beside the author. */
+  @media (max-width: 640px) {
+    .group {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 2px 14px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--rule);
+    }
+
+    td {
+      padding: 0;
+      border: 0;
+    }
+
+    .number,
+    .topic {
+      grid-column: 1 / -1;
+    }
+
+    .courses,
+    .authors {
+      font-size: 12px;
+      white-space: normal;
+    }
+
+    .courses span,
+    .authors span {
+      display: inline;
+    }
+
+    .courses span + span::before,
+    .authors span + span::before {
+      content: ', ';
+    }
+  }
+</style>
