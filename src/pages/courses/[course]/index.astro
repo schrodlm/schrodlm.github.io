@@ -4,11 +4,11 @@
 // has a page; its university's page lists the others without a link. The site's own words are in
 // English, and the name and the review carry the course's language.
 import { getCollection, getEntry, render } from 'astro:content';
-import Page from '../../layouts/Page.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import Prose from '../../components/Prose.astro';
-import Verdict from '../../components/Verdict.astro';
-import { courseName, formatRating, hasReview, meter, RATED, universityHref } from '../../lib/courses';
+import Page from '../../../layouts/Page.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Prose from '../../../components/Prose.astro';
+import Verdict from '../../../components/Verdict.astro';
+import { courseName, formatRating, hasReview, meter, RATED, universityHref } from '../../../lib/courses';
 
 export async function getStaticPaths() {
   const courses = await getCollection('courses', hasReview);
