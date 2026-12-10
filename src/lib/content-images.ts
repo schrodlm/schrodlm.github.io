@@ -3,9 +3,9 @@ import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 
-// The converter copies the images notes embed into <content root>/assets/img/ and links them as
-// /assets/img/<file>. This integration serves that folder at /assets/img/: the dev server reads it
-// in place, and the build copies it into the built site.
+// The converter copies the files notes embed, images and PDFs, into <content root>/assets/img/
+// and links them as /assets/img/<file>. This integration serves that folder at /assets/img/: the
+// dev server reads it in place, and the build copies it into the built site.
 
 const URL_PREFIX = '/assets/img/';
 
@@ -14,6 +14,7 @@ const TYPES: Record<string, string> = {
   '.gif': 'image/gif',
   '.jpeg': 'image/jpeg',
   '.jpg': 'image/jpeg',
+  '.pdf': 'application/pdf',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
