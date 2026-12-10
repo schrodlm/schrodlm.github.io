@@ -1,39 +1,59 @@
 ---
-// The nav's last entry, the switch between day and night, named for the time it switches to:
-// [night] by day. It needs the script, so it stays hidden without it, and the system decides alone.
+// The switch between day and night: a small half-filled circle at the right end of the masthead,
+// whose filled half turns over at night. It needs the script, so it stays hidden without it, and
+// the system decides alone.
 ---
 
-<li data-time-switch hidden><button type="button" class="time-switch"></button></li>
+<button type="button" class="time-switch" data-time-switch hidden></button>
 
 <script>
   import { onTimeOfDay, setTimeOfDay, timeOfDay, type Time } from '../scripts/time-of-day';
 
   const other = (time: Time): Time => (time === 'day' ? 'night' : 'day');
 
-  for (const item of document.querySelectorAll<HTMLLIElement>('[data-time-switch]')) {
-    const button = item.querySelector('button')!;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-time-switch]')) {
     const draw = (time: Time) => {
-      button.textContent = `[${other(time)}]`;
-      button.setAttribute('aria-label', `Switch to ${other(time)}`);
+      button.dataset.time = time;
+      button.title = `Switch to ${other(time)}`;
     };
     button.addEventListener('click', () => setTimeOfDay(other(timeOfDay())));
     onTimeOfDay(draw);
     draw(timeOfDay());
-    item.hidden = false;
+    button.hidden = false;
   }
 </script>
 
 <style>
   .time-switch {
+    /* On the first line of the masthead, below its 30px of padding. */
+    position: absolute;
+    top: 33px;
+    right: 0;
+    width: 14px;
+    height: 14px;
     padding: 0;
-    border: 0;
-    background: none;
-    color: var(--canopy);
-    font: inherit;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    /* Its own patch of ground, so the side's vines never show through or touch it. */
+    background: linear-gradient(90deg, currentColor 50%, var(--sand) 50%);
+    box-shadow: 0 0 0 4px var(--sand);
+    color: var(--muted);
     cursor: pointer;
+    transition: transform 0.4s ease;
   }
 
-  .time-switch:hover {
-    text-decoration: underline;
+  .time-switch:hover,
+  .time-switch:focus-visible {
+    color: var(--canopy);
+  }
+
+  .time-switch[data-time='night'] {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .time-switch {
+      transition: none;
+    }
   }
 </style>

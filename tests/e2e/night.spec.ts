@@ -9,7 +9,7 @@ const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.bod
 const DAY = 'rgb(241, 236, 223)';
 const NIGHT = 'rgb(17, 26, 21)';
 const INK_BY_DAY = 'rgb(31, 43, 35)';
-const timeSwitch = (page: Page) => page.getByRole('navigation', { name: 'Main' }).locator('[data-time-switch] button');
+const timeSwitch = (page: Page) => page.getByRole('banner').locator('[data-time-switch]');
 
 test.describe('on a dark system', () => {
   test.use({ colorScheme: 'dark' });
@@ -17,14 +17,14 @@ test.describe('on a dark system', () => {
   test('the garden is shown by night, and the switch offers the day', async ({ page }) => {
     await page.goto('/');
     expect(await ground(page)).toBe(NIGHT);
-    await expect(timeSwitch(page)).toHaveText('[day]');
     await expect(timeSwitch(page)).toHaveAccessibleName('Switch to day');
+    await expect(timeSwitch(page)).toHaveAttribute('data-time', 'night');
   });
 
   test('the home page and a note read in the house style by night', async ({ page }) => {
     await page.goto('/');
     await settled(page);
-    await expect(page).toHaveScreenshot('home-night.png', { fullPage: true });
+    await expect.soft(page).toHaveScreenshot('home-night.png', { fullPage: true });
     await page.goto('/notes/every-construct/');
     await settled(page);
     await expect(page).toHaveScreenshot('note-night.png', { fullPage: true });
@@ -49,11 +49,12 @@ test.describe('on a dark system', () => {
 test('the switch shows the night, and the choice is kept on the next page', async ({ page }) => {
   await page.goto('/');
   expect(await ground(page)).toBe(DAY);
-  await expect(timeSwitch(page)).toHaveText('[night]');
+  await expect(timeSwitch(page)).toHaveAccessibleName('Switch to night');
+  await expect(timeSwitch(page)).toHaveAttribute('data-time', 'day');
 
   await timeSwitch(page).click();
   expect(await ground(page)).toBe(NIGHT);
-  await expect(timeSwitch(page)).toHaveText('[day]');
+  await expect(timeSwitch(page)).toHaveAccessibleName('Switch to day');
 
   await page.goto('/notes/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
@@ -80,7 +81,7 @@ test('without JavaScript the switch stays hidden and the system decides', async 
   const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: 'dark' });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.locator('[data-time-switch]')).toBeHidden();
+  await expect(timeSwitch(page)).toBeHidden();
   expect(await ground(page)).toBe(NIGHT);
   await context.close();
 });
