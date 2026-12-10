@@ -24,6 +24,7 @@ import {
   text,
   url,
 } from './lib/front-matter';
+import { questionNumber, setOfQuestion } from './lib/state-exams';
 
 // The sync writes the collections into src/content/. Tests and screenshots point CONTENT_DIR at the
 // invented sample content in tests/fixtures/content/ instead. A relative path is taken from the
@@ -194,8 +195,8 @@ const ratings = strict(
   'ratings',
 );
 
-// A course is a file at the top of courses/. The files in a folder beside it, named like the course,
-// are its materials.
+// A course is a file at the top of courses/. The files in a folder beside it, named like the
+// course, are its materials.
 const courses = defineCollection({
   loader: pages('courses', '*.md'),
   schema: strict(
@@ -216,6 +217,61 @@ const courses = defineCollection({
 const materials = defineCollection({
   loader: beside('courses', { page: 'material', owner: 'course' }),
   schema: strict({ ...pageFields, date: isoDate.optional() }, 'a material'),
+});
+
+// A question set is a file at the top of state-exams/, titled by its code, such as BI-SPOL.21. The
+// files in a folder beside it, named like the set, are its questions.
+const questionSets = defineCollection({
+  loader: pages('state-exams', '*.md'),
+  schema: strict(
+    {
+      ...pageFields,
+      name: text,
+      university: slugOf('universities'),
+      // Where the set stands among its university's sets, 1 first, as the exam lists them.
+      order: z
+        .number({ error: expected('a whole number, 1 for the first set') })
+        .int({ error: 'must be a whole number' })
+        .min(1, { error: 'must be 1 or more' }),
+    },
+    'a question set',
+  ),
+});
+
+const names = z.array(text, { error: expected('a list of names') });
+
+const questions = defineCollection({
+  loader: beside('state-exams', { page: 'question', owner: 'question set' }, (loaded) => {
+    const unnumbered = loaded.filter(({ id }) => questionNumber(id) === undefined);
+    if (unnumbered.length > 0) {
+      return `${unnumbered.map(({ file }) => file).join(', ')}: a question's file name ends with its number, as in bi-spol21-7`;
+    }
+    const place = ({ id }: Loaded) => `${setOfQuestion(id)} ${questionNumber(id)}`;
+    const twice = loaded.filter((question) => loaded.some((other) => other !== question && place(other) === place(question)));
+    return twice.length > 0
+      ? `${twice.map(({ file }) => file).join(', ')}: two questions of a set have the same number`
+      : undefined;
+  }),
+  schema: strict(
+    {
+      ...pageFields,
+      // The set's code. The site goes by the folder a question is in instead.
+      okruh: text,
+      predmet: z.preprocess(
+        (value) => (typeof value === 'string' ? [value] : value),
+        z
+          .array(text, { error: expected('a course code, or a list of them') })
+          .min(1, { error: 'must name at least one course' }),
+      ),
+      autor: names.min(1, { error: 'must name at least one author' }),
+      // Obsidian leaves an empty property as null.
+      reviewer: names.nullish().transform((reviewers) => reviewers ?? []),
+      // How urgent a question was to learn and how well I knew it: my own study notes, never shown.
+      priorita: z.number({ error: expected('a number') }).optional(),
+      naucenost: z.number({ error: expected('a number') }).optional(),
+    },
+    'a question',
+  ),
 });
 
 // A university is a file at the top of universities/, so its slug is one step of its address.
@@ -321,4 +377,17 @@ const intros = defineCollection({
   schema: strict(pageFields, 'an intro'),
 });
 
-export const collections = { notes, posts, projects, devlogs, courses, materials, universities, cv, about, intros };
+export const collections = {
+  notes,
+  posts,
+  projects,
+  devlogs,
+  courses,
+  materials,
+  questionSets,
+  questions,
+  universities,
+  cv,
+  about,
+  intros,
+};

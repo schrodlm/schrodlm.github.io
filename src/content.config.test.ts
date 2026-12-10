@@ -40,6 +40,16 @@ const valid = {
     course_page: 'https://example.com/fex101',
   },
   materials: { title: 'FEX101 01 homework', date: day('2025-10-19') },
+  questionSets: { title: 'FEX-SPOL.1', name: 'společná část', university: 'example-university', order: 1 },
+  questions: {
+    title: 'FEX-SPOL.1-1',
+    okruh: 'FEX-SPOL.1',
+    predmet: ['FEX-ZAH.1', 'FEX-PUD.1'],
+    autor: ['Jana Ukázková'],
+    reviewer: ['Petr Vzorový'],
+    priorita: 2,
+    naucenost: 60,
+  },
   universities: { title: 'Faculty of Examples', short_name: 'FEX' },
   cv: {
     title: 'CV',
