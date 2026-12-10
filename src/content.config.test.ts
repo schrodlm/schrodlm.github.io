@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { z } from 'astro/zod';
@@ -39,6 +39,7 @@ const valid = {
     ratings: { difficulty: 3.5, usefulness: 4, teaching: 5, worth_it: true },
     course_page: 'https://example.com/fex101',
   },
+  materials: { title: 'FEX101 01 homework', date: day('2025-10-19') },
   universities: { title: 'Faculty of Examples', short_name: 'FEX' },
   cv: {
     title: 'CV',
@@ -170,6 +171,22 @@ describe('the schemas', () => {
   });
 });
 
+/** The error Astro's own sync stops with over a folder of content, run in a child process with a cache of its own. */
+function syncError(content: string) {
+  const sync = `
+    import { sync } from 'astro';
+    try {
+      await sync({ cacheDir: process.argv[1], force: true, logLevel: 'silent' });
+    } catch (error) {
+      console.log(JSON.stringify({ message: error.message, file: error.loc?.file }));
+    }`;
+  const run = spawnSync(process.execPath, ['--input-type=module', '-e', sync, join(content, '.cache')], {
+    env: { ...process.env, CONTENT_DIR: content },
+    encoding: 'utf8',
+  });
+  return JSON.parse(run.stdout) as { message: string; file: string };
+}
+
 describe('a build of broken content', () => {
   test('fails and names the file and the field', () => {
     const content = mkdtempSync(join(tmpdir(), 'content-'));
@@ -178,23 +195,40 @@ describe('a build of broken content', () => {
       const file = join(content, 'courses/fex101-sample-course.md');
       writeFileSync(file, readFileSync(file, 'utf8').replace('teaching: 5', 'teaching: 6'));
 
-      // Astro's own sync loads every collection, in a child process with a cache of its own.
-      const sync = `
-        import { sync } from 'astro';
-        try {
-          await sync({ cacheDir: process.argv[1], force: true, logLevel: 'silent' });
-        } catch (error) {
-          console.log(JSON.stringify({ message: error.message, file: error.loc?.file }));
-        }`;
-      const run = spawnSync(process.execPath, ['--input-type=module', '-e', sync, join(content, '.cache')], {
-        env: { ...process.env, CONTENT_DIR: content },
-        encoding: 'utf8',
-      });
-
-      const error = JSON.parse(run.stdout) as { message: string; file: string };
+      const error = syncError(content);
       expect(error.file).toBe(file);
       expect(error.message).toContain('courses → fex101-sample-course');
       expect(error.message).toContain('**ratings.teaching**: must be from 1 to 5 in half steps');
+    } finally {
+      rmSync(content, { recursive: true, force: true });
+    }
+  }, 60_000);
+
+  test('fails when a material sits deeper than its course\'s folder', () => {
+    const content = mkdtempSync(join(tmpdir(), 'content-'));
+    try {
+      cpSync('tests/fixtures/content', content, { recursive: true });
+      mkdirSync(join(content, 'courses/fex101-sample-course/extra'), { recursive: true });
+      writeFileSync(join(content, 'courses/fex101-sample-course/extra/notes.md'), '---\ntitle: Notes\n---\nText.\n');
+
+      const error = syncError(content);
+      expect(error.message).toContain('fex101-sample-course/extra/notes.md');
+      expect(error.message).toContain("a material sits directly in its course's folder, not deeper");
+    } finally {
+      rmSync(content, { recursive: true, force: true });
+    }
+  }, 60_000);
+
+  test('fails when a material sits in a folder that names no course', () => {
+    const content = mkdtempSync(join(tmpdir(), 'content-'));
+    try {
+      cpSync('tests/fixtures/content', content, { recursive: true });
+      mkdirSync(join(content, 'courses/fex999-no-such-course'));
+      writeFileSync(join(content, 'courses/fex999-no-such-course/notes.md'), '---\ntitle: Notes\n---\nText.\n');
+
+      const error = syncError(content);
+      expect(error.message).toContain('fex999-no-such-course/notes.md');
+      expect(error.message).toContain('a material sits in a folder named like its course, but there is no such course');
     } finally {
       rmSync(content, { recursive: true, force: true });
     }

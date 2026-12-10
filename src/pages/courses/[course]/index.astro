@@ -1,21 +1,38 @@
 ---
-// A course's review at /courses/<its path>/: the breadcrumb, its name, when and where I took it, its
-// ratings as meters beside the verdict, then the review as I wrote it. Only a course with a review
-// has a page; its university's page lists the others without a link. The site's own words are in
-// English, and the name and the review carry the course's language.
+// A course's page at /courses/<slug>/: the breadcrumb, its name, when and where I took it, its
+// ratings as meters beside the verdict, the review as I wrote it, then its materials. Only a course
+// with a review or materials has a page; its university's page lists the others without a link.
+// The site's own words are in English, and the name and the review carry the course's language.
 import { getCollection, getEntry, render } from 'astro:content';
-import Page from '../../layouts/Page.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import Prose from '../../components/Prose.astro';
-import Verdict from '../../components/Verdict.astro';
-import { courseName, formatRating, hasReview, meter, RATED, universityHref } from '../../lib/courses';
+import Page from '../../../layouts/Page.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Prose from '../../../components/Prose.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import Verdict from '../../../components/Verdict.astro';
+import { withBase } from '../../../lib/base-path';
+import {
+  courseName,
+  formatRating,
+  hasPage,
+  hasReview,
+  materialHref,
+  materialsOf,
+  materialTitle,
+  meter,
+  RATED,
+  universityHref,
+} from '../../../lib/courses';
 
 export async function getStaticPaths() {
-  const courses = await getCollection('courses', hasReview);
-  return courses.map((course) => ({ params: { course: course.id }, props: { course } }));
+  const materials = await getCollection('materials');
+  const courses = await getCollection('courses', (course) => hasPage(course, materials));
+  return courses.map((course) => ({
+    params: { course: course.id },
+    props: { course, materials: materialsOf(course.id, materials) },
+  }));
 }
 
-const { course } = Astro.props;
+const { course, materials } = Astro.props;
 const { title, lang, code, year, semester, written, ratings, course_page, tags } = course.data;
 const university = await getEntry(course.data.university);
 // The schema has already checked that the university exists; this only tells TypeScript.
@@ -86,9 +103,36 @@ const pageText = course_page?.replace(/^https?:\/\//, '').replace(/\/$/, '');
     }
   </section>
 
-  <article class="review" lang={lang}>
-    <Prose><Content /></Prose>
-  </article>
+  {
+    hasReview(course) ? (
+      <article class="review" lang={lang}>
+        <Prose>
+          <Content />
+        </Prose>
+      </article>
+    ) : (
+      <p class="unwritten">No review yet.</p>
+    )
+  }
+
+  {
+    materials.length > 0 && (
+      <section id="materials" class="materials">
+        <SectionHeading title="Materials" />
+        <ol>
+          {materials.map((material, i) => (
+            <li>
+              <span class="number">{String(i + 1).padStart(2, '0')}</span>
+              <a href={withBase(materialHref(material.id), import.meta.env.BASE_URL)} lang={material.data.lang}>
+                {materialTitle(material)}
+              </a>
+              <span class="lang">{material.data.lang}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
 </Page>
 
 <style>
@@ -205,8 +249,45 @@ const pageText = course_page?.replace(/^https?:\/\//, '').replace(/\/$/, '');
     color: var(--muted);
   }
 
-  .review {
+  .review,
+  .unwritten {
     margin-top: 40px;
+  }
+
+  .unwritten {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .materials {
+    margin-top: 48px;
+  }
+
+  .materials ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .materials li {
+    display: grid;
+    grid-template-columns: 3ch minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .materials .number,
+  .materials .lang {
+    color: var(--muted);
+  }
+
+  .materials .lang {
+    font-size: 12px;
   }
 
   @media (max-width: 560px) {

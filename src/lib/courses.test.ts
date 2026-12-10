@@ -4,8 +4,15 @@ import {
   courseFacts,
   compactScores,
   courseName,
+  courseOfMaterial,
   formatRating,
+  hasPage,
   hasReview,
+  materialHref,
+  materialParams,
+  materialsOf,
+  materialText,
+  materialTitle,
   meter,
   oldestFirst,
   type Placed,
@@ -60,6 +67,49 @@ describe('a course', () => {
     expect(hasReview({ body: 'A review.' })).toBe(true);
     expect(hasReview({ body: '\n  \n' })).toBe(false);
     expect(hasReview({})).toBe(false);
+  });
+});
+
+describe('a material', () => {
+  const material = (id: string) => ({ id });
+
+  test('belongs to the course its folder is named after', () => {
+    expect(courseOfMaterial('fex101-sample-course/fex101-01-homework')).toBe('fex101-sample-course');
+  });
+
+  test('is listed with its course, in the order of the file names whatever the locale', () => {
+    const all = [material('fex101/hw-2'), material('fex102/hw-1'), material('fex101/chyby'), material('fex101/hw-1'), material('fex1011/hw-1')];
+    expect(materialsOf('fex101', all).map(({ id }) => id)).toEqual(['fex101/chyby', 'fex101/hw-1', 'fex101/hw-2']);
+  });
+
+  test('is titled by the heading its text opens with, and shows its text without it', () => {
+    const titled = { rendered: { html: '<h1>Measuring an Invented Clock</h1><p>Text.</p>' }, data: { title: 'FEX101 01 first homework' } };
+    expect(materialText(titled)).toEqual({ title: 'Measuring an Invented Clock', html: '<p>Text.</p>' });
+  });
+
+  test('without an opening heading is titled by its file title', () => {
+    expect(materialTitle({ rendered: { html: '<p>Text.</p>' }, data: { title: 'FEX101 02 exam prep' } })).toBe('FEX101 02 exam prep');
+  });
+
+  test('is reached below its course, by its own file name', () => {
+    expect(materialParams('fex101-sample-course/fex101-01-first-homework')).toEqual({
+      course: 'fex101-sample-course',
+      material: 'fex101-01-first-homework',
+    });
+    expect(materialHref('fex101-sample-course/fex101-01-first-homework')).toBe('/courses/fex101-sample-course/fex101-01-first-homework/');
+  });
+});
+
+describe('a course page', () => {
+  const materials = [{ id: 'fex104/notes' }];
+
+  test('exists for a course with a review or with materials', () => {
+    expect(hasPage({ id: 'fex101', body: 'A review.' }, materials)).toBe(true);
+    expect(hasPage({ id: 'fex104', body: '' }, materials)).toBe(true);
+  });
+
+  test('does not exist for a course with neither', () => {
+    expect(hasPage({ id: 'fex102', body: '' }, materials)).toBe(false);
   });
 });
 

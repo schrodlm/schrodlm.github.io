@@ -11,6 +11,7 @@ together.
   collection: `notes/`, `posts/`, `projects/`, `devlogs/`, `courses/`,
   `universities/`, `cv/`, `about/` and `intros/`. Subfolders are fine,
   except in `intros/`, where the name alone says which section an intro is for.
+  In `courses/` a subfolder holds a course's materials (see Materials).
 - **The file name is the slug.** A page is named by its path without `.md`,
   such as `cap-theorem` or `rentczecher/session-3`. A file name that isn't a
   slug (lowercase words joined by hyphens) fails the build. A `slug` field is
@@ -30,12 +31,14 @@ together.
   Positions in a list count from 0: `experience.1.end` is the second job's
   `end`. Astro stops at the first page that fails, so a run shows one page's
   problems at a time.
-- **Addresses.** A course with a review is served at `/courses/<slug>/`, a
-  university at `/universities/<slug>/`, a project at `/projects/<slug>/` and
-  a devlog at `/devlogs/<slug>/`, subfolders and all: the address the
-  converter writes into links with `links: urls`. `courses/mff/nswi035.md` is
-  `/courses/mff/nswi035/`, and `devlogs/rentczecher/session-3.md` is
-  `/devlogs/rentczecher/session-3/`.
+- **Addresses.** A course with a review or materials is served at
+  `/courses/<slug>/`, a university at `/universities/<slug>/`, a project at
+  `/projects/<slug>/` and a devlog at `/devlogs/<slug>/`, subfolders and all:
+  the address the converter writes into links with `links: urls`.
+  `devlogs/rentczecher/session-3.md` is `/devlogs/rentczecher/session-3/`.
+  In `courses/` only the files at the top are courses; a file in a folder is a
+  material of the course the folder is named after, so
+  `courses/fex101/homework-1.md` is `/courses/fex101/homework-1/`.
 - **Pages that point at pages** name them by slug, and the page must exist: a
   post's `project: rentczecher` needs `projects/rentczecher.md`. A local build
   re-checks only the pages that changed since the last one, so a deleted
@@ -172,9 +175,9 @@ tags: [sqlite]
 ## Courses
 
 A course may have no review yet: then it has no `ratings`, no `written`, and
-the body may be empty. A course with a body has a page at
-`/courses/<slug>/`; one without is listed on its university's page and the
-courses home without a link. The title may start with the code, as in
+the body may be empty. A course with a body or with materials has a page at
+`/courses/<slug>/`; one with neither is listed on its university's page and
+the courses home without a link. The title may start with the code, as in
 `NSWI035 - Principy…`: the pages show the code apart, and the name without it.
 
 | Field | Form | Required | Notes |
@@ -213,6 +216,28 @@ ratings:
 course_page: https://example.com/nswi035
 tags: [distributed-systems]
 ---
+```
+
+## Materials
+
+A material is a file in a folder of `courses/` named like its course:
+`courses/fex101/homework-1.md` belongs to `courses/fex101.md`. A folder that
+names no course fails the build, and so does a material deeper than its
+course's folder. The course lists its materials in the order of their file
+names, and the material's page is at `/courses/<course>/<material>/`. When the
+text opens with a `# heading`, that heading is the page's title, since the file
+title is only the file's name.
+
+| Field | Form | Required | Notes |
+|---|---|---|---|
+| `date` | date | no | When I wrote it. Accepted and not shown. |
+
+```yaml
+---
+title: FEX101 01 first homework
+lang: en
+---
+# Measuring an Invented Clock
 ```
 
 ## Universities

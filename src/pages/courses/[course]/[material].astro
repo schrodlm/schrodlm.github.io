@@ -1,0 +1,96 @@
+---
+// A material at /courses/<course>/<material>/: something I made for a course, such as a homework
+// write-up or exam prep, read like a note but without a flower, since courses grow none. The
+// breadcrumb and the line under the title lead back to the course, and the foot of the page to the
+// course's previous and next material.
+import { getCollection, getEntry } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Prose from '../../../components/Prose.astro';
+import { withBase } from '../../../lib/base-path';
+import {
+  courseHref,
+  courseName,
+  courseOfMaterial,
+  materialHref,
+  materialParams,
+  materialsOf,
+  materialText,
+  materialTitle,
+  universityHref,
+} from '../../../lib/courses';
+
+export async function getStaticPaths() {
+  const materials = await getCollection('materials');
+  return materials.map((material) => {
+    const params = materialParams(material.id);
+    return { params, props: { material, siblings: materialsOf(params.course, materials) } };
+  });
+}
+
+const { material, siblings } = Astro.props;
+const { lang } = material.data;
+const course = await getEntry('courses', courseOfMaterial(material.id));
+// The collection has already checked that the course exists; this only tells TypeScript.
+if (!course) throw new Error(`courses/${material.id}: its course ${courseOfMaterial(material.id)} is missing`);
+const university = await getEntry(course.data.university);
+if (!university) throw new Error(`courses/${course.id}: its university ${course.data.university.id} is missing`);
+
+const { title, html } = materialText(material);
+const { code } = course.data;
+const coursePage = courseHref(course.id);
+const at = siblings.findIndex((other) => other.id === material.id);
+const [previous, next] = [siblings[at - 1], siblings[at + 1]];
+---
+
+<Page title={title} description={`My material for ${code}, ${university.data.short_name}.`} lang={lang} section="courses">
+  <Breadcrumb
+    steps={[
+      { text: 'courses', href: '/courses/' },
+      { text: university.data.short_name, href: universityHref(university.id) },
+      { text: code, href: coursePage },
+      { text: 'materials', href: `${coursePage}#materials` },
+    ]}
+  />
+  <h1>{title}</h1>
+  <p class="facts">
+    material for <a href={withBase(coursePage, import.meta.env.BASE_URL)}>{code} <span lang={course.data.lang}>{courseName(course.data.title, code)}</span></a>{' '}
+    · {at + 1} of {siblings.length}
+  </p>
+
+  <article>
+    <Prose><Fragment set:html={html} /></Prose>
+  </article>
+
+  <nav class="pager" aria-label="Materials">
+    {previous ? <a href={withBase(materialHref(previous.id), import.meta.env.BASE_URL)} rel="prev">← {materialTitle(previous)}</a> : <span>first material</span>}
+    {next ? <a href={withBase(materialHref(next.id), import.meta.env.BASE_URL)} rel="next">{materialTitle(next)} →</a> : <span>last material</span>}
+  </nav>
+</Page>
+
+<style>
+  .facts {
+    margin: 0 0 32px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 48px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .pager > :last-child {
+    margin-left: auto;
+    text-align: right;
+  }
+</style>
