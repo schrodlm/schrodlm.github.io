@@ -12,7 +12,7 @@ test('the courses home shows my intro, a card per university and every course, o
   await expect(page.getByText('An invented intro for the courses section')).toBeVisible();
   await expect(page.getByRole('link', { name: 'PIT', exact: true })).toHaveAttribute('href', '/universities/placeholder-institute/');
   await expect(page.getByRole('link', { name: 'FEX', exact: true })).toHaveAttribute('href', '/universities/example-university/');
-  await expect(page.locator('.index .code')).toHaveText(['PIT200', 'FEX101', 'FEX102', 'FEX103']);
+  await expect(page.locator('.index .code')).toHaveText(['PIT200', 'FEX101', 'FEX102', 'FEX103', 'FEX104']);
   await expect(page.getByRole('link', { name: 'Sample course' })).toHaveAttribute('href', '/courses/fex101-sample-course/');
   await expect(page.getByText('Unrated course')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Unrated course' })).toHaveCount(0);
