@@ -4,8 +4,10 @@ import {
   courseFacts,
   compactScores,
   courseName,
+  courseOfMaterial,
   formatRating,
   hasReview,
+  materialParams,
   meter,
   oldestFirst,
   type Placed,
@@ -60,6 +62,19 @@ describe('a course', () => {
     expect(hasReview({ body: 'A review.' })).toBe(true);
     expect(hasReview({ body: '\n  \n' })).toBe(false);
     expect(hasReview({})).toBe(false);
+  });
+});
+
+describe('a material', () => {
+  test('belongs to the course its folder is named after', () => {
+    expect(courseOfMaterial('fex101-sample-course/fex101-01-homework')).toBe('fex101-sample-course');
+  });
+
+  test('is reached below its course, by its own file name', () => {
+    expect(materialParams('fex101-sample-course/fex101-01-first-homework')).toEqual({
+      course: 'fex101-sample-course',
+      material: 'fex101-01-first-homework',
+    });
   });
 });
 
