@@ -111,23 +111,6 @@
     margin: 20px 0 0;
   }
 
-  .cv-download a {
-    display: inline-block;
-    padding: 7px 12px;
-    border: 1px solid var(--ink);
-    border-radius: 2px;
-    box-shadow: 3px 3px 0 var(--rule);
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .cv-download a:hover {
-    background: var(--paper);
-  }
-
   .cv-section {
     margin-top: 56px;
   }
