@@ -24,7 +24,6 @@ import {
   text,
   url,
 } from './lib/front-matter';
-import { courseOfMaterial } from './lib/courses';
 
 // The sync writes the collections into src/content/. Tests and screenshots point CONTENT_DIR at the
 // invented sample content in tests/fixtures/content/ instead. A relative path is taken from the
@@ -84,6 +83,29 @@ function checked(loader: Loader, check: (pages: Loaded[]) => string | undefined)
       if (problem) throw new Error(`${context.collection}: ${problem}`);
     },
   };
+}
+
+/**
+ * The pages in the folders beside a collection's own pages, each folder named like the page they
+ * belong to: a course's materials, a question set's questions. A page deeper than its folder, or in
+ * a folder that names no page, fails the build. `check` adds what else such a page must satisfy.
+ */
+function beside(
+  folder: string,
+  { page, owner }: { page: string; owner: string },
+  check: (loaded: Loaded[]) => string | undefined = () => undefined,
+): Loader {
+  return checked(pages(folder, '*/**/*.md'), (loaded) => {
+    const nested = loaded.filter(({ id }) => id.split('/').length > 2);
+    if (nested.length > 0) {
+      return `${nested.map(({ file }) => file).join(', ')}: a ${page} sits directly in its ${owner}'s folder, not deeper`;
+    }
+    const orphans = loaded.filter(({ id }) => !existsSync(join(root, folder, `${id.split('/')[0]}.md`)));
+    if (orphans.length > 0) {
+      return `${orphans.map(({ file }) => file).join(', ')}: a ${page} sits in a folder named like its ${owner}, but there is no such ${owner}`;
+    }
+    return check(loaded);
+  });
 }
 
 /** A collection of a single page, which may also be absent. */
@@ -192,16 +214,7 @@ const courses = defineCollection({
 });
 
 const materials = defineCollection({
-  loader: checked(pages('courses', '*/**/*.md'), (loaded) => {
-    const nested = loaded.filter(({ id }) => id.split('/').length > 2);
-    if (nested.length > 0) {
-      return `${nested.map(({ file }) => file).join(', ')}: a material sits directly in its course's folder, not deeper`;
-    }
-    const orphans = loaded.filter(({ id }) => !existsSync(join(root, 'courses', `${courseOfMaterial(id)}.md`)));
-    return orphans.length > 0
-      ? `${orphans.map(({ file }) => file).join(', ')}: a material sits in a folder named like its course, but there is no such course`
-      : undefined;
-  }),
+  loader: beside('courses', { page: 'material', owner: 'course' }),
   schema: strict({ ...pageFields, date: isoDate.optional() }, 'a material'),
 });
 
