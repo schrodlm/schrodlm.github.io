@@ -5,24 +5,26 @@ async function open(page: Page, path: string) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-test('the notes list every note from A to Z under their intro, each with its mark', async ({ page }) => {
+test('the notes list every note in its bed under their intro, each with its mark and subtags', async ({ page }) => {
   await open(page, '/notes/');
   await expect(page.getByRole('link', { name: '[>notes]' })).toHaveAttribute('aria-current', 'page');
   await expect(page.getByText('An invented intro for the notes section')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['invented systems', 'sample', 'ukazka', 'vymysleno', 'untagged']);
   const links = page.locator('main li a');
   await expect(links).toHaveText([
-    'A seedling',
-    'Every construct',
-    'Lone sample',
     'Sample clock',
     'Sample consensus',
-    'Sample note',
     'Sample quorum',
+    'Every construct',
     'Ukázková poznámka',
     'Vzorová replikace',
+    'A seedling',
+    'Lone sample',
+    'Sample note',
   ]);
-  await expect(links.last()).toHaveAttribute('href', '/notes/invented-systems/vzorova-replikace/');
+  await expect(page.getByRole('link', { name: 'Vzorová replikace' })).toHaveAttribute('href', '/notes/invented-systems/vzorova-replikace/');
   await expect(page.locator('main li .mark')).toHaveCount(9);
+  await expect(page.locator('main li').filter({ hasText: 'Sample quorum' }).locator('.tags')).toHaveText('#agreement #counting');
   await expect(page).toHaveScreenshot('notes.png', { fullPage: true });
 });
 

@@ -1,6 +1,7 @@
 ---
-// A section heading and the short vine it trails across the rest of the column. Subheadings are
-// plain <h3>s and trail nothing. Its styles are in garden.css.
+// A section heading and the short vine it trails across the rest of the column, with anything the
+// page puts between them, such as a count. Subheadings are plain <h3>s and trail nothing. Its
+// styles are in garden.css.
 import { trail } from '../lib/trail';
 
 interface Props {
@@ -12,6 +13,7 @@ const { title } = Astro.props;
 
 <div class="section-heading">
   <h2>{title}</h2>
+  <slot />
   <span class="trail" aria-hidden="true">{trail(title).map((run) => <span class={run.part}>{run.text}</span>)}</span>
 </div>
 
