@@ -24,7 +24,7 @@ test.describe('on a dark system', () => {
   test('the home page and a note read in the house style by night', async ({ page }) => {
     await page.goto('/');
     await settled(page);
-    await expect(page).toHaveScreenshot('home-night.png', { fullPage: true });
+    await expect.soft(page).toHaveScreenshot('home-night.png', { fullPage: true });
     await page.goto('/notes/every-construct/');
     await settled(page);
     await expect(page).toHaveScreenshot('note-night.png', { fullPage: true });
