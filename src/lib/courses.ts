@@ -1,7 +1,10 @@
-// What the course pages work out from a course's front matter and body: its name without its code,
-// its ratings as meters, and the order courses are listed in. A course is reached at
-// /courses/<its path>/ and a university at /universities/<its path>/, the addresses the converter
-// writes into links to them.
+// What the course pages work out from the courses and their materials: a course's name without its
+// code, its ratings as meters, the order courses are listed in, which materials are its own and
+// what each is titled. A course is reached at /courses/<slug>/, a material at
+// /courses/<course>/<material>/ and a university at /universities/<slug>/, the addresses the
+// converter writes into links to them.
+
+import { leadingHeading } from './leading-heading';
 
 export type Semester = 'winter' | 'summer';
 
@@ -16,6 +19,8 @@ export const universityHref = (id: string) => `/universities/${id}/`;
 /** A course has a page of its own only when it has a review to show: text below its front matter. */
 export const hasReview = (course: { body?: string | undefined }) => Boolean(course.body?.trim());
 
+export const materialHref = (id: string) => `/courses/${id}/`;
+
 /** A material's id is its course's folder and its own file name: `<course>/<material>`. */
 export function materialParams(id: string): { course: string; material: string } {
   const [course = '', material = ''] = id.split('/');
@@ -23,6 +28,26 @@ export function materialParams(id: string): { course: string; material: string }
 }
 
 export const courseOfMaterial = (id: string) => materialParams(id).course;
+
+/** A course's own materials, in the order of their file names, which is how I number them. */
+export function materialsOf<M extends { id: string }>(courseId: string, materials: readonly M[]): M[] {
+  return materials
+    .filter(({ id }) => courseOfMaterial(id) === courseId)
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+interface MaterialPage {
+  rendered?: { html: string } | undefined;
+  data: { title: string };
+}
+
+/** A material's title, the heading its text opens with or else its file title, and its text without that heading. */
+export function materialText(material: MaterialPage): { title: string; html: string } {
+  const { heading, html } = leadingHeading(material.rendered?.html ?? '');
+  return { title: heading ? heading : material.data.title, html };
+}
+
+export const materialTitle = (material: MaterialPage) => materialText(material).title;
 
 /** The course's name: its title without the code in front, as in `NSWI035 - Principy…`. */
 export function courseName(title: string, code: string): string {
