@@ -21,6 +21,14 @@ test.describe('the note of every construct', () => {
     await expect(page.getByRole('link', { name: 'one that is' })).not.toHaveClass('stub');
   });
 
+  test('an embedded PDF is a button that opens it, beside its label', async ({ page, request }) => {
+    const button = page.getByRole('link', { name: 'Download PDF ↓' });
+    await expect(button).toHaveAttribute('href', '/assets/img/sample-document.pdf');
+    await expect(page.locator('.download-label')).toHaveText('sample-document.pdf');
+    const response = await request.get('/assets/img/sample-document.pdf');
+    expect(response.headers()['content-type']).toBe('application/pdf');
+  });
+
   test('only the wide table scrolls sideways, never the page', async ({ page }) => {
     const table = page.locator('.table-scroll');
     expect(await table.evaluate((box) => box.scrollWidth > box.clientWidth)).toBe(true);
