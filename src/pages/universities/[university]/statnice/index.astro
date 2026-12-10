@@ -1,0 +1,49 @@
+---
+// A university's state exam at /universities/<university>/statnice/: every question of its sets in
+// one table, which chips filter by set, course and author. Only a university with question sets has
+// this page. Like everything it leads to, it is in Czech.
+import { getCollection } from 'astro:content';
+import Page from '../../../../layouts/Page.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import QuestionTable from '../../../../components/QuestionTable.astro';
+import { universityHref } from '../../../../lib/courses';
+import { czechCount, questionRow, questionsOf, QUESTIONS, SETS, setsOf } from '../../../../lib/state-exams';
+
+export async function getStaticPaths() {
+  const universities = await getCollection('universities');
+  const sets = await getCollection('questionSets');
+  const questions = await getCollection('questions');
+  return universities.flatMap((university) => {
+    const own = setsOf(university.id, sets);
+    return own.length === 0 ? [] : [{ params: { university: university.id }, props: { university, sets: own, questions } }];
+  });
+}
+
+const { university, sets, questions } = Astro.props;
+const { short_name } = university.data;
+const rows = sets.flatMap((set) =>
+  questionsOf(set.id, questions).map((question) => questionRow(question, set.data.title, university.id)),
+);
+---
+
+<Page title="Státnice" description={`Zápisky ke státní závěrečné zkoušce, ${short_name}.`} lang="cs" section="courses">
+  <Breadcrumb
+    steps={[
+      { text: 'courses', href: '/courses/' },
+      { text: short_name, href: universityHref(university.id) },
+      { text: 'státnice' },
+    ]}
+  />
+  <h1>Státnice</h1>
+  <p class="facts">{short_name} · {czechCount(rows.length, QUESTIONS)} · {czechCount(sets.length, SETS)}</p>
+  <QuestionTable rows={rows} filters={['okruh', 'predmet', 'autor']} showSet />
+</Page>
+
+<style>
+  .facts {
+    margin: 0 0 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>

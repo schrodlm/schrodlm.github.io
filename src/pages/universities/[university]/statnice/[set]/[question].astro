@@ -1,0 +1,137 @@
+---
+// A state-exam question at /universities/<university>/statnice/<set>/<question>/: its topic as the
+// exam states it, who wrote and who checked the answer, then the answer. The foot of the page leads
+// to the set's previous and next question, for reading straight through.
+import { getCollection } from 'astro:content';
+import Page from '../../../../../layouts/Page.astro';
+import Breadcrumb from '../../../../../components/Breadcrumb.astro';
+import Prose from '../../../../../components/Prose.astro';
+import { withBase } from '../../../../../lib/base-path';
+import { universityHref } from '../../../../../lib/courses';
+import {
+  questionHref,
+  questionNumber,
+  questionParams,
+  questionSetHref,
+  questionsOf,
+  questionText,
+  questionTitle,
+  setOfQuestion,
+  stateExamHref,
+} from '../../../../../lib/state-exams';
+
+export async function getStaticPaths() {
+  const universities = await getCollection('universities');
+  const sets = await getCollection('questionSets');
+  const questions = await getCollection('questions');
+  return questions.map((question) => {
+    // The collections have already checked that the set and its university exist.
+    const set = sets.find(({ id }) => id === setOfQuestion(question.id))!;
+    const university = universities.find(({ id }) => id === set.data.university.id)!;
+    return {
+      params: { university: university.id, ...questionParams(question.id) },
+      props: { question, set, university, siblings: questionsOf(set.id, questions) },
+    };
+  });
+}
+
+const { question, set, university, siblings } = Astro.props;
+const { predmet, autor, reviewer, lang } = question.data;
+const code = set.data.title;
+const { short_name } = university.data;
+
+const title = questionTitle(code, question.id);
+const { topic, html } = questionText(question.rendered?.html ?? '');
+const at = siblings.findIndex((other) => other.id === question.id);
+const [previous, next] = [siblings[at - 1], siblings[at + 1]];
+const link = (other: { id: string }) => withBase(questionHref(university.id, other.id), import.meta.env.BASE_URL);
+---
+
+<Page title={title} description={topic?.text ?? `Státnice, ${short_name}.`} lang="cs" section="courses">
+  <Breadcrumb
+    steps={[
+      { text: 'courses', href: '/courses/' },
+      { text: short_name, href: universityHref(university.id) },
+      { text: 'státnice', href: stateExamHref(university.id) },
+      { text: code, href: questionSetHref(university.id, set.id) },
+    ]}
+  />
+  <h1>{title}</h1>
+  {topic && <div class="topic" set:html={topic.html} />}
+  <dl class="byline">
+    <dt>předmět</dt>
+    <dd>{predmet.join(', ')}</dd>
+    <dt>vypracoval</dt>
+    <dd>{autor.join(', ')}</dd>
+    {
+      reviewer.length > 0 && (
+        <>
+          <dt>kontroloval</dt>
+          <dd>{reviewer.join(', ')}</dd>
+        </>
+      )
+    }
+  </dl>
+
+  <article lang={lang}>
+    <Prose><Fragment set:html={html} /></Prose>
+  </article>
+
+  <nav class="pager" aria-label="Otázky">
+    {previous ? <a href={link(previous)} rel="prev">← otázka {questionNumber(previous.id)}</a> : <span>první otázka</span>}
+    {next ? <a href={link(next)} rel="next">otázka {questionNumber(next.id)} →</a> : <span>poslední otázka</span>}
+  </nav>
+</Page>
+
+<style>
+  h1 {
+    margin: 0 0 12px;
+  }
+
+  .topic {
+    margin: 0 0 16px;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  .topic :global(p) {
+    margin: 0;
+  }
+
+  .byline {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 14px;
+    margin: 0 0 32px;
+    padding: 10px 0;
+    border-block: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 48px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .pager > :last-child {
+    margin-left: auto;
+    text-align: right;
+  }
+</style>
