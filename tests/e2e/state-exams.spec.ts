@@ -7,6 +7,22 @@ const settled = async (page: Page) => {
 
 const shown = (page: Page) => page.locator('tbody tr:visible .topic');
 
+test('a university with question sets opens with its state exam, in Czech', async ({ page }) => {
+  await page.goto('/universities/example-university/');
+  const panel = page.getByRole('region', { name: 'Státnice' });
+  await expect(panel).toHaveAttribute('lang', 'cs');
+  await expect(panel.getByRole('listitem')).toHaveText([/FEX-SPOL\.1\s*společná část\s*3 otázky/, /FEX-OB\.2\s*oborová část\s*1 otázka/]);
+  await expect(panel.getByRole('link', { name: 'FEX-SPOL.1' })).toHaveAttribute('href', '/universities/example-university/statnice/fex-spol1/');
+  await expect(panel.getByRole('link', { name: 'všechny otázky →' })).toHaveAttribute('href', '/universities/example-university/statnice/');
+});
+
+test('a university without question sets has no state exam', async ({ page }) => {
+  await page.goto('/universities/placeholder-institute/');
+  await expect(page.getByRole('region', { name: 'Státnice' })).toHaveCount(0);
+  const response = await page.goto('/universities/placeholder-institute/statnice/');
+  expect(response?.status()).toBe(404);
+});
+
 test('the state exam lists every question, and chips narrow them by set, course and author', async ({ page }) => {
   await page.goto('/universities/example-university/statnice/');
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveText('courses / FEX / státnice');
