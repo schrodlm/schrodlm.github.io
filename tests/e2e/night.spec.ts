@@ -18,6 +18,7 @@ test.describe('on a dark system', () => {
     await page.goto('/');
     expect(await ground(page)).toBe(NIGHT);
     await expect(timeSwitch(page)).toHaveAccessibleName('Switch to day');
+    await expect(timeSwitch(page)).toHaveAttribute('data-time', 'night');
   });
 
   test('the home page and a note read in the house style by night', async ({ page }) => {
@@ -49,6 +50,7 @@ test('the switch shows the night, and the choice is kept on the next page', asyn
   await page.goto('/');
   expect(await ground(page)).toBe(DAY);
   await expect(timeSwitch(page)).toHaveAccessibleName('Switch to night');
+  await expect(timeSwitch(page)).toHaveAttribute('data-time', 'day');
 
   await timeSwitch(page).click();
   expect(await ground(page)).toBe(NIGHT);
