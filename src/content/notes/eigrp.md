@@ -1,7 +1,9 @@
 ---
+tags:
+- networking
+lang: en
 title: "EIGRP"
 ---
-
 Problems:
 	1. auto-summary
 	2. unequal cost/metric load balancing

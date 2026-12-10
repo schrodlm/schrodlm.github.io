@@ -1,7 +1,9 @@
 ---
+tags:
+- computability
+lang: cs
 title: "vyčíslitelnost"
 ---
-
 Fundamentální odvětví teoretické informatiky, které se ptá na otázku: "Lze daný problém vůbec vyřešit pomocí algoritmu?"
 
 Vytváří formální podklad toho co je možné vypočítat. **Neřeší paměť ani čas**, ale pouze zda pro daný problém algoritmus vůbec existuje.
@@ -31,7 +33,7 @@ Vyčíslitelnost je definována pomocí **[rozhodnutelnosti](/notes/rozhodnuteln
 
 **Formalizace:** [parciální funkce](/notes/parcialni-funkce/) $f: Σ^* \to Σ^*$
 
-**Vyčíslitelnost:** Funkce f je **vyčíslitelná** ⟺ existuje [univerzální turingův stroj](/notes/univerzalni-turinguv-stroj/), který ji počítá.
+**Vyčíslitelnost:** Funkce f je **vyčíslitelná** ⟺ existuje [turingův stroj](/notes/turinguv-stroj/), který ji počítá.
 
 **Příklad:** $f(a, b) = a + b$ je triviálně vyčíslitelná
 

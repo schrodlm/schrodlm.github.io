@@ -1,7 +1,11 @@
 ---
+tags:
+- data_structures
+- trees
+- amortization
+lang: cs
 title: "BB(alpha) tree (weight balanced tree)"
 ---
-
 # Definice a princip
 Na rozdíl od AVL stromů, které hlídají **výšku** podstromů, BB(alpha)-stromy hlídají **váhu (počet uzlů)** v podstromech.
 

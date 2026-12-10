@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- consensus
+lang: cs
 title: "3PC"
 ---
-
 ### Three-Phase Commit (3PC)
 
 **Vlastnosti:**

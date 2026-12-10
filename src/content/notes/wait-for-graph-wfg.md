@@ -1,7 +1,11 @@
 ---
+tags:
+- distributed_system
+- deadlock
+- global_state
+lang: cs
 title: "Wait-For-Graph (WFG)"
 ---
-
 **Wait-For-Graph (WFG)** je v podstatě „mapa závislostí“. V distribuovaném systému je to nejpoužívanější způsob, jak zjistit, jestli je systém v  deadlocku.
 
 >[!note] TL;DR

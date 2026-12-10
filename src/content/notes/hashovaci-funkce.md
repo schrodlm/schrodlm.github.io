@@ -1,7 +1,10 @@
 ---
+tags:
+- data_structures
+- hashing
+lang: cs
 title: "hashovací funkce"
 ---
-
 **Hashovací funkce** je funkce, která mapuje klíče z velkého univerza $U$ do menší množiny indexů ${0, 1, \ldots, m-1}$. Tedy:
 
 $$h: \mathcal{U} \to [m]$$

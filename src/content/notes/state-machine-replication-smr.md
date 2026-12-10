@@ -1,7 +1,11 @@
 ---
+tags:
+- distributed_system
+- replication
+- consensus
+lang: cs
 title: "state machine replication (SMR)"
 ---
-
 **Princip:** Repliky jsou **deterministické stavové automaty**.
 - Všechny repliky začínají ve stejném stavu
 - Aplikují **stejné operace** ve **stejném pořadí**

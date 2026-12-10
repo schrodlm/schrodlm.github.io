@@ -1,6 +1,7 @@
 ---
 tags:
 - distributed_system
+- blockchain
 lang: cs
 title: "masivně distribuované systémy"
 ---

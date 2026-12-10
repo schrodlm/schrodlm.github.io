@@ -1,6 +1,8 @@
 ---
 tags:
 - distributed_system
+- communication
+- logical_time
 source: https://www.youtube.com/watch?v=A8oamrHf_cQ
 lang: cs
 title: "uspořádání (komunikace v distribuovaných systémech)"

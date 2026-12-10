@@ -1,7 +1,10 @@
 ---
+tags:
+- data_structures
+- trees
+lang: cs
 title: "range tree"
 ---
-
 Range tree je statická binární stromová datová struktura (podobně jako [k-d trees](/notes/k-d-trees/)), která je navíc víceúrovňová a je určená pro efektivní zpracování rozsahových dotazů
 
 ## Motivace

@@ -1,7 +1,10 @@
 ---
+tags:
+- operating_systems
+- file_system
+lang: en
 title: "file system"
 ---
-
 file system is a **software-based** disk management
 
 Its job is to transform massive, messy collection of physical disk blocks into abstractions ([files](/notes/file/), [directories](/notes/directory/))

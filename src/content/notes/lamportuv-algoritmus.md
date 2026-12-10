@@ -1,6 +1,8 @@
 ---
 tags:
 - distributed_system
+- mutual_exclusion
+- logical_time
 lang: cs
 title: "Lamportův algoritmus"
 ---

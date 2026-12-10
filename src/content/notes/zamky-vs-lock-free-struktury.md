@@ -1,7 +1,10 @@
 ---
+tags:
+- concurrency
+- lock_free
+lang: cs
 title: "zámky vs lock-free struktury"
 ---
-
 > [!note] TL;DR
 > - zámky jsou jednodušší a bezpečnější pro běžný kód, 
 > - lock-free je náročnější, ale škáluje a neblokuje.

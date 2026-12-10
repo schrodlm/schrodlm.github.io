@@ -1,6 +1,7 @@
 ---
 tags:
 - distributed_system
+- logical_time
 lang: cs
 title: "kauzální závislost"
 ---

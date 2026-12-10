@@ -1,7 +1,10 @@
 ---
+tags:
+- concurrency
+- lock_free
+lang: cs
 title: "lock-free stack"
 ---
-
 ## Návrh
 
 Zásobník je reprezentován jako linked list

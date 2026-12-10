@@ -1,7 +1,9 @@
 ---
+tags:
+- computer_architecture
+lang: en
 title: "isa"
 ---
-
 Instruction set architecture (ISA) is an abstract model that serves as a interface between hardware and software.
 
 It serves as a blueprint of manufacturers on what CPU design should look like. 

@@ -1,7 +1,10 @@
 ---
+tags:
+- formal_verification
+- hoare_logic
+lang: en
 title: "verification condition"
 ---
-
 A verification condition is a logical formula that expresses some aspect of the correctness of a system.
 
 VC represents a neccesary properties of the program (such as assertions, [preconditions](/notes/logical-contracts/#preconditions), [postconditions](/notes/logical-contracts/#postconditions), or [invariants](/notes/logical-contracts/#loop-invariants)) that if proven true, guarantee the correctness of the program with respect to specified behaviour.

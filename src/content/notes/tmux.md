@@ -1,7 +1,9 @@
 ---
+tags:
+- tools
+lang: en
 title: "tmux"
 ---
-
 - program that runs inside a terminal and can run other terminal programs inside it
 
 Each program inside tmux gets its **own** terminal managed by tmux and can be acessed from the single terminal where tmux is running.

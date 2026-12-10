@@ -1,7 +1,11 @@
 ---
+tags:
+- data_structures
+- trees
+- amortization
+lang: cs
 title: "vysvětlení access lemma pro splay trees"
 ---
-
 ### Proč definujeme rank $r(x)$?
 Rank představuje jakousi důležitost prvku. List má malý rank. Kořen má největší rank. Prvky který splayujeme se postupně mění rank tak že odebírá rank ostatním prvkům. Vlastně je tam analogie toho, že **čím větší máš podstrom (rank), tím výše ve stromu pravděpodobně jsi**
 

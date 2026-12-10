@@ -1,7 +1,11 @@
 ---
+tags:
+- data_structures
+- trees
+- amortization
+lang: cs
 title: "amortizovaná analýza (a,2a-stromů)"
 ---
-
 ## Věta o amortizovaném počtu změn pro (a,2a)-stromy
 
 **Věta:** Posloupnost $m$ operací `insert` a `delete` provedených na zpočátku prázdném (a,2a)-stromu provede celkem $O(m)$ modifikací vrcholu.

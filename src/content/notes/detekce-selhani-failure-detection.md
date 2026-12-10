@@ -1,6 +1,7 @@
 ---
 tags:
 - distributed_system
+- fault_tolerance
 lang: cs
 title: "detekce selhání (failure detection)"
 ---

@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- mutual_exclusion
+lang: cs
 title: "Maekawa's algorithm"
 ---
-
 ## Princip: Hlasovací množiny
 Místo toho, aby si proces $P_i$​ žádal o povolení od _všech_ uzlů v síti, žádá jen o povolení od podmnožiny uzlů, které se říká **hlasovací množina ($V_i$​)**.
 

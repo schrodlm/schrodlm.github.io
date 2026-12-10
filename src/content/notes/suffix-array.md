@@ -1,7 +1,10 @@
 ---
+tags:
+- data_structures
+- strings
+lang: cs
 title: "suffix array"
 ---
-
 Datová struktura pro práci s textem. 
 Je to prostorově úspornější alternativa k [suffix tree](/notes/suffix-tree/), přičemž nabízí stejnou funkcionalitu.
 

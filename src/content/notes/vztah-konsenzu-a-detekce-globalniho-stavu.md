@@ -1,7 +1,11 @@
 ---
+tags:
+- distributed_system
+- consensus
+- global_state
+lang: cs
 title: "vztah konsenzu a detekce globálního stavu"
 ---
-
 Souvislost těchto dvou problémů je v samotné povaze obou problémů. 
 
 Detekce globálního stavu je snaha o **pozorování** reality (co se stalo). Konsenzus je snaha o **dohodu** na realitě (co se má stát).

@@ -1,7 +1,9 @@
 ---
+tags:
+- embedded
+lang: en
 title: "CAN"
 ---
-
 The Controller Area Network (CAN) protocol is a foundational technology in embedded systems.
 
 It is a **broadcast-based**, **message-oriented** protocol.

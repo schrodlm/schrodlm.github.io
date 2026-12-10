@@ -1,7 +1,9 @@
 ---
+tags:
+- computability
+lang: cs
 title: "rozhodovací problémy"
 ---
-
 Rozhodovací problémy jsou **nejjednodušší a nejzákladnější typ výpočetních problémů**. 
 
 Jejich cílem je odpovědět na otázku:
@@ -20,7 +22,7 @@ Jazyk je tedy **množina všech vstupů, na které má být odpověď ANO**.
 
 ### Proč právě jazyky?
 
-Protože [univerzální turingův stroj](/notes/univerzalni-turinguv-stroj/) pracuje se slovy.  Když tedy chceme popsat, které vstupy má přijmout, nejpřirozenějším modelem je právě „množina slov“.
+Protože [turingův stroj](/notes/turinguv-stroj/) pracuje se slovy.  Když tedy chceme popsat, které vstupy má přijmout, nejpřirozenějším modelem je právě „množina slov“.
 
 
 ## Příklady

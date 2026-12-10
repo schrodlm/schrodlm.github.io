@@ -1,4 +1,7 @@
 ---
+tags:
+- embedded
+lang: cs
 related_course: NSWI028
 title: "GPIO"
 ---

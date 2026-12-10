@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- coordination_mechanism
+lang: cs
 title: "volba koordinátora (leader election)"
 ---
-
 Mnoho algoritmů vyžaduje centrálního koordinátora. Pokud koordinátor spadne, musí být zvolen nový. Předpokládá se, že každý proces má unikátní ID.
 
 ---

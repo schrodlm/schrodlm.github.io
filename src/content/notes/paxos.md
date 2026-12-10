@@ -1,6 +1,7 @@
 ---
 tags:
 - distributed_system
+- consensus
 source: https://www.youtube.com/watch?v=d7nAGI_NZPk
 lang: cs
 title: "paxos"

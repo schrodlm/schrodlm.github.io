@@ -1,7 +1,10 @@
 ---
+tags:
+- programming_languages
+- cpp
+lang: en
 title: "semantics"
 ---
-
 Semantics basically means "**the meaning of**".
 
 It may help to look at a more familiar case to explain the term.

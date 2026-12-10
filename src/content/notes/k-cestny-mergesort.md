@@ -1,7 +1,10 @@
 ---
+tags:
+- algorithms
+- io_model
+lang: cs
 title: "k-cestný mergesort"
 ---
-
 ## Princip
 
 Klasický mergesort slučuje vždy 2 běhy dohromady. k-cestný mergesort slučuje najednou **k běhů**.

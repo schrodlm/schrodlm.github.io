@@ -1,7 +1,10 @@
 ---
+tags:
+- embedded
+- stm32
+lang: cs
 title: "timer (hardware)"
 ---
-
 Hardwarový timer je periferie v mikrokontroléru, která odlehčuje CPU od časově kritických a repetitivních úloh (jako je generování [PWM](/notes/pwm/) signálu, měření časových intervalů atd.).
 
 # Základní registry

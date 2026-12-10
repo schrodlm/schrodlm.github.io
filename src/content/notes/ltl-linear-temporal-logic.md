@@ -1,7 +1,10 @@
 ---
+tags:
+- formal_verification
+- logic
+lang: en
 title: "LTL (linear temporal logic)"
 ---
-
 ### What is Linear Temporal Logic (LTL)?
 
 - LTL is a formalism that allows you to describe how a system evolves over time, where time is represented as a linear sequence of states.

@@ -1,7 +1,10 @@
 ---
+tags:
+- algorithms
+- io_model
+lang: cs
 title: "IO model"
 ---
-
 Tento model abstrahuje počítač na dvě úrovně paměti:
 1. **externí paměť** - neomezeně velká, ale extrémně pomalá
 2. **interní paměť** - velice malá, ale extrémně rychlá

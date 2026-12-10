@@ -1,7 +1,11 @@
 ---
+tags:
+- data_structures
+- trees
+- concurrency
+lang: cs
 title: "paralelizace (a,b) stromu"
 ---
-
 Klíčem k úspěšné paralelizaci je použití metody sliding window v kombinaci s top-down variantou (a,b)-stromů.
 
 ### 1. Základní princip: Top-down přístup

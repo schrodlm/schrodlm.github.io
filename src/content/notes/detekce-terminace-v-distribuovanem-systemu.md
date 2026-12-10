@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- global_state
+lang: cs
 title: "detekce terminace v distribuovaném systému"
 ---
-
 Řeší jak poznat zda výpočet opravdu skončil a v síti už "nelétají" žádné zprávy. Nestačí jen, aby byly všechny procesy v pasivním stavu (nečinné). V komunikačních kanálech mohou stále existovat zprávy, které po doručení některý proces opět aktivují
 
 ## Cíl 

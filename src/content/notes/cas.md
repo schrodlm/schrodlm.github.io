@@ -1,7 +1,10 @@
 ---
+tags:
+- concurrency
+- lock_free
+lang: cs
 title: "CAS"
 ---
-
 CAS (compare-and-swap) je atomická instrukce, používaná k dosažení synchronizace
 
 - Přijímá registr $R$, očekávanou hodnotu `old` a novou hodnotu `new`.

@@ -1,4 +1,8 @@
 ---
+tags:
+- embedded
+- interrupts
+lang: cs
 related_course: NSWI028
 title: "EXTI"
 ---

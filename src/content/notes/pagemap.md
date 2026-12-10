@@ -1,7 +1,10 @@
 ---
+tags:
+- operating_systems
+- memory
+lang: en
 title: "pagemap"
 ---
-
 Pagemap is a linux interface (rather a pseudofile system) that is part of /proc filesystem. 
 
 It allows userspace programs to examine the page tables and related information by reading files in /proc

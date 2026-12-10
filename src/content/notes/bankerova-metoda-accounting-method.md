@@ -1,7 +1,10 @@
 ---
+tags:
+- data_structures
+- amortization
+lang: cs
 title: "bankéřova metoda (accounting method)"
 ---
-
 Jedná se způsob jak dokázat [amortizovanou složitost](/notes/amortized-complexity/) datových struktur
 
  Je založena na principu **předplácení**.

@@ -1,6 +1,8 @@
 ---
 tags:
 - distributed_system
+- communication
+- fault_tolerance
 lang: cs
 title: "virtuální synchronie"
 ---
@@ -80,7 +82,7 @@ To nejdůležitější se děje, když odesílatel spadne uprostřed práce.
 ---
 ## Analogie
 Představ si skupinu lidí v místnosti, kteří si dělají poznámky (replikují data).
-- **Doručovací algoritmus (Total Order):**
+- **[Doručovací algoritmus](/notes/dorucovaci-protokoly-delivery-protocols/) (Total Order):**
     - Zajistí, že když mluvčí řekne větu, všichni si ji zapíší na řádek 5. Nikdo si ji nezapíše na řádek 6.
         
 - **Virtuální synchronie:**

@@ -1,7 +1,10 @@
 ---
+tags:
+- operating_systems
+- file_system
+lang: en
 title: "file"
 ---
-
 file is a concept used as an abstraction in the virtualization of storage
 
 - simply a linear array of bytes, each of which you can read or write

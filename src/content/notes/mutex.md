@@ -1,7 +1,9 @@
 ---
+tags:
+- concurrency
+lang: cs
 title: "mutex"
 ---
-
 mutex je základní synchronizační primitivum, které zajišťuje, že v daný moment pracuje s datovou strukturou pouze jeden proces.
 
 - **Stavy:** Zamčeno / Odemčeno.

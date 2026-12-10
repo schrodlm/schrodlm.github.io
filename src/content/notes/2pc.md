@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- consensus
+lang: cs
 title: "2PC"
 ---
-
 ### Two-Phase Commit (2PC)
 
 **Vlastnosti:**

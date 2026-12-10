@@ -1,7 +1,7 @@
 ---
-title: "EMBEDDED ZKOUŠKA"
+lang: cs
+title: "NSWI028 zkouška"
 ---
-
 ## Přednáška 1 - Introduction
 
 **real-time systém**

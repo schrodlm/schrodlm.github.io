@@ -1,4 +1,5 @@
 ---
+lang: cs
 date: 2025-10-18
 title: "left reset turing machine"
 ---

@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- global_state
+lang: cs
 title: "detekce globálního stavu"
 ---
-
 V distribuovaném systému je stav rozprostřen a neustále se mění vlivem asynchronní komunikace. Detekce globálního stavu (často realizovaná jako **Snapshot**) slouží k:
 
 **Checkpointing a Recovery (Zotavení)**: 

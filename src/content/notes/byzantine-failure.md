@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- fault_tolerance
+lang: cs
 title: "byzantine failure"
 ---
-
 **Byzantine failure** je selhání, při kterém se proces může chovat **zcela libovolně**, bez dodržení specifikace systému.
 
 To zahrnuje:

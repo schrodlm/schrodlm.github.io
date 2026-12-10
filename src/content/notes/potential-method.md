@@ -1,7 +1,10 @@
 ---
+tags:
+- data_structures
+- amortization
+lang: cs
 title: "potential method"
 ---
-
 **Využití:** Slouží k amortizované analýze algoritmů (určení průměrné složitosti operace v nejhorším případě pro posloupnost operací).
 
 ### Hlavní myšlenka (Globální pohled)

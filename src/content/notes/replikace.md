@@ -1,5 +1,9 @@
 ---
-tags: [distributed_system]
+tags:
+- distributed_system
+- replication
+- fault_tolerance
+lang: cs
 source: https://www.youtube.com/watch?v=mBUCF1WGI_I
 title: "replikace"
 ---

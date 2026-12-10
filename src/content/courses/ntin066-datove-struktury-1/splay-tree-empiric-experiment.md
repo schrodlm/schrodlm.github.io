@@ -1,4 +1,5 @@
 ---
+lang: cs
 date: 2025-10-19
 title: "splay tree empiric experiment"
 ---
@@ -6,10 +7,10 @@ title: "splay tree empiric experiment"
 
 Tento dokument představuje praktické porovnání dvou implementací [splay tree](/notes/splay-tree/) stromu:
 
-- **Naivní implementace**, která používá jednoduché rotace pro operaci splay
+- **Naivní implementace**, která používá jednoduché rotace pro operaci [splay](/notes/splay/)
 - **Optimalizovaná implementace**, která využívá dvojité rotace
 
-Jako abstraktní jednotku času používáme průměrný počet rotací provedených během operace splay.
+Jako abstraktní jednotku času používáme průměrný počet rotací provedených během [operace splay](/notes/splay/).
 
 **Důležitá poznámka:** průměrný počet rotací se počítá jen v metodě `find`. Při sestavení stromu pomocí metody `insert` jsou rotace ignorovány.
 
@@ -59,11 +60,11 @@ Je známo, že průměrná hloubka uzlu v náhodně vytvořeném BST s n uzly je
 
 S tímto předpokladem tedy mohu říct, že v prostředí s náhodným přístupem budou obě implementace vykazovat logaritmickou složitost vyhledávání O(log n).
 
-Z hlediska počtu rotací na operaci však může být tato single-rotation implementace lepší o konstantu, jelikož při splay operaci manipuluje pouze s vyhledávaným uzlem a jeho předky pomocí jednoduchých rotací. Naproti tomu plná implementace s dvojitými rotacemi provádí při každé operaci více zásahů do struktury stromu (např. rotace nad prarodiči), což vede k vyššímu počtu rotací.
+Z hlediska počtu rotací na operaci však může být tato single-rotation implementace lepší o konstantu, jelikož při [splay operaci](/notes/splay/) manipuluje pouze s vyhledávaným uzlem a jeho předky pomocí jednoduchých rotací. Naproti tomu plná implementace s dvojitými rotacemi provádí při každé operaci více zásahů do struktury stromu (např. rotace nad prarodiči), což vede k vyššímu počtu rotací.
 
 ### 3.2 Empirická data
 
-Následující graf zobrazuje průměrný počet rotací na splay operaci v závislosti na počtu prvků a velikosti subsetu. Osa x je logaritmicky škálována.
+Následující graf zobrazuje průměrný počet rotací na [splay operaci](/notes/splay/) v závislosti na počtu prvků a velikosti subsetu. Osa x je logaritmicky škálována.
 
 ![Figure 2: Porovnání výkonu implementací při náhodném vyhledávání](/assets/img/random_graph.png)
 
@@ -117,7 +118,7 @@ Tato struktura umožňuje zkoumat chování stromu při opakovaném přístupu p
 
 Nyní, když jsme si definovali jakým způsobem se vytváří a jak vypadá, můžeme si nadefinovat jak se na ní budeme dotazovat. Z této sekvence tedy vytvoříme strom pomocí operací `insert`.
 
-Pro každý vytvořený strom, který je definován dvojicí n a **seq** a implementací operace splay se provedou testy pro různé velikosti subsetů.
+Pro každý vytvořený strom, který je definován dvojicí n a **seq** a implementací [operace splay](/notes/splay/) se provedou testy pro různé velikosti subsetů.
 
 Pro každý tento test se pokusíme 10000x vyhledat v náhodném pořadí pouze prvních **subset** prvků **seq**.
 
@@ -134,7 +135,7 @@ Uvažujme [splay tree](/notes/splay-tree/) obsahující n prvků. Testovací sek
 
 #### 4.2.2 Hypotéza 1: Malé subsety (sub ∈ [1, 1000])
 
-**Tvrzení:** Obě implementace se chovají podobně s velmi nízkým počtem rotací na splay operaci.
+**Tvrzení:** Obě implementace se chovají podobně s velmi nízkým počtem rotací na [splay operaci](/notes/splay/).
 
 **Zdůvodnění:**
 
@@ -207,7 +208,7 @@ Crossover bod okolo sub = 1500 odpovídá momentu, kdy hot set je dostatečně v
 
 ### 4.3 Empirická data
 
-Následující grafy zobrazují průměrný počet rotací na splay operaci v závislosti na počtu prvků a velikosti subsetu. Osa x je logaritmicky škálována.
+Následující grafy zobrazují průměrný počet rotací na [splay operaci](/notes/splay/) v závislosti na počtu prvků a velikosti subsetu. Osa x je logaritmicky škálována.
 
 ![Figure 3: Porovnání výkonu implementací při hledání náhodného prvku v subset o velikosti 10 v seq](/assets/img/subset_performance_subset10.png)
 
@@ -237,7 +238,7 @@ Následující grafy zobrazují průměrný počet rotací na splay operaci v z�
 
 - [splay tree](/notes/splay-tree/)
 - rotation
-- splay operation
+- [splay operation](/notes/splay/)
 - amortized analysis
 - [amortized complexity](/notes/amortized-complexity/)
 - time complexity

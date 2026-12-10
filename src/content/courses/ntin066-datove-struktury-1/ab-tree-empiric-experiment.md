@@ -1,8 +1,7 @@
 ---
-title: "B-stromy"
+lang: cs
+title: "(a,b) tree empiric experiment"
 ---
-
-
 # (a,b)-tree experiment
 
 **Autor:** Matěj Schrödl

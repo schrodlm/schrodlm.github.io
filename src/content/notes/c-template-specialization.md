@@ -1,7 +1,11 @@
 ---
+tags:
+- programming_languages
+- cpp
+- templates
+lang: en
 title: "c++ template specialization"
 ---
-
 It allows you to provide different implementations for specific patterns of template arguments.
 
 We have two types of c++ template specialization:

@@ -1,7 +1,9 @@
 ---
+tags:
+- formal_verification
+lang: en
 title: "software verification"
 ---
-
 Process of ensuring that a **program behaves as expected according to its specification**
 This also includes checking that software does not have bugs, memory issues or **security vulnerabilities**.
 Goal is to **mathematically** prove that the program will always behave correctly for all possible inputs.
@@ -59,7 +61,7 @@ Keep in mind that symbolic execution is only one of the techniques used in this 
 - testing
 
 #### 2. Translation to SMT formulas
-The abstracted logic (often in [first-order logic](/notes/first-order-logic/)) is exressed in the [stm-lib](/notes/stm-lib/) format, and theories (such as integer arithetic, array, or bit-vectors) are defined based on the properties of the program being verified
+The abstracted logic (often in [first-order logic](/notes/first-order-logic/)) is exressed in the [SMT-LIB](/notes/smt-lib/) format, and theories (such as integer arithetic, array, or bit-vectors) are defined based on the properties of the program being verified
 
 #### 3. Checking satisfiability
 The SMT solver checks whether the logical formulas derived from the program aresatisfiable. If they are, it indicated that a bug or a violation of the specification might exist. If the formulas are unsatisfiable, it indicated that program is correct for that specific path.

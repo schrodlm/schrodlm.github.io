@@ -1,7 +1,10 @@
 ---
+tags:
+- data_structures
+- hashing
+lang: cs
 title: "scalar product hash family"
 ---
-
 Systém [hashovacích funkcí](/notes/hashovaci-funkce/) založených na skalárním součinu a důkaz jeho [1-univerzálnosti](/notes/c-univerzalnost/)
 
 # Definice systému

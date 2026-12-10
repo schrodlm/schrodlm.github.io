@@ -1,7 +1,9 @@
 ---
+tags:
+- embedded
+lang: cs
 title: "slew rate"
 ---
-
 Slew rate je rychlost, jakou se napětí na výstupu mění mezi LOW a HIGH (strmostí hrany).
 
 - **Nízký slew rate** — pomalejší přechody, méně elektromagnetického rušení (EMI), nižší spotřeba

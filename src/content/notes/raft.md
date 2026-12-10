@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- consensus
+lang: cs
 title: "RAFT"
 ---
-
 Algoritmus k dosažení [konsenzu](/notes/konsenzus-v-distribuovanych-systemech/).
 Předpokládá parciálně synchronní a [crash fault tolerant](/notes/konsenzus-v-distribuovanych-systemech/#crash-fault-tolerance-cft) model.
 

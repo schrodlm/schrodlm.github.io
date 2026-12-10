@@ -1,4 +1,9 @@
 ---
+tags:
+- embedded
+- stm32
+- fault_tolerance
+lang: cs
 related_course: NSWI028
 title: "Watchdog"
 ---

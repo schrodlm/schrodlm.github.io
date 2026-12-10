@@ -1,7 +1,11 @@
 ---
+tags:
+- distributed_system
+- consistency
+- communication
+lang: cs
 title: "vztah mezi komunikačními modely a konzistencí v distribuovaných systémech"
 ---
-
 Komunikační modely a konzistence spolu úzce souvisí - **způsob, jakým si komponenty distribuovaného systému vyměňují zprávy, přímo ovlivňuje, jaké záruky konzistence můžete poskytovat**.
 
 ## Základní princip

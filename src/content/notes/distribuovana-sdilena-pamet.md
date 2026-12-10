@@ -1,7 +1,11 @@
 ---
+tags:
+- distributed_system
+- consistency
+- memory
+lang: cs
 title: "distribuovaná sdílená paměť"
 ---
-
 **Distribuovaná sdílená paměť** je softwarová vrstva (middleware), která umožňuje procesům na různých uzlech přistupovat k datům tak, jako by byly v jedné společné RAM, přestože ve skutečnosti probíhá pod kapotou posílání zpráv (message passing).
 
 ## Pravidla

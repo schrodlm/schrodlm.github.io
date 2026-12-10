@@ -1,7 +1,9 @@
 ---
+tags:
+- distributed_system
+lang: cs
 title: "komunikační model"
 ---
-
 ## Komunikační model
 
 Komunikační model je **vysokoúrovňová abstrakce** nad [komunikací v distribuovaných systémech](/notes/komunikace-v-distribuovanych-systemech/), kterou poskytuje [middleware](/notes/middleware/) distribuovaným aplikacím. 

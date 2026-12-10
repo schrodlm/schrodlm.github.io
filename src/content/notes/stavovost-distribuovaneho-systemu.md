@@ -1,6 +1,7 @@
 ---
 tags:
 - distributed_system
+- consistency
 lang: cs
 title: "stavovost distribuovaného systému"
 ---

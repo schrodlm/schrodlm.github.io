@@ -1,7 +1,9 @@
 ---
+tags:
+- programming_languages
+lang: en
 title: "type class pattern"
 ---
-
 The main point of the type class pattern is to **add new functionality to existing code without modifying that code.**
 
 It's a way to achieve compile-time polymorphism that is more flexible and less invasive than inheritance.

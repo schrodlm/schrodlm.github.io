@@ -1,7 +1,9 @@
 ---
+tags:
+- distributed_system
+lang: cs
 title: "modely časování (timing models)"
 ---
-
 _Předtím, než navrhneme algoritmus, musíme definovat, co předpokládáme o čase v síti a na uzlech._
 
 1. **Synchronní systém (Ideál):**

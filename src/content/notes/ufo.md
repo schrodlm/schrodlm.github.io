@@ -1,7 +1,10 @@
 ---
+tags:
+- conceptual_modelling
+- ontology
+lang: en
 title: "UFO"
 ---
-
 **UFO** (Unified Foundational [ontology](/notes/ontology/)) is a framework for defining common, domain-independent concepts that can be used to model specific domains in a structured way.
 
 ### Key Parts of UFO:

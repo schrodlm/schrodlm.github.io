@@ -1,7 +1,10 @@
 ---
+tags:
+- data_structures
+- hashing
+lang: cs
 title: "rodina lineárních hashovacích funkcí"
 ---
-
 ### Lineární hashování $\mathcal{L}$ (linear hashing)
 Toto je základní metoda využívající modulární aritmetiku (založená na lineární kongruenci)
 

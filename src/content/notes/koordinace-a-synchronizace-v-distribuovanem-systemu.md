@@ -1,6 +1,7 @@
 ---
 tags:
 - distributed_system
+- coordination_mechanism
 lang: cs
 title: "koordinace a synchronizace v distribuovaném systému"
 ---

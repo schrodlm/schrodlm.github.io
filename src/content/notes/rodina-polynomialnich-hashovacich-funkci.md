@@ -1,7 +1,10 @@
 ---
+tags:
+- data_structures
+- hashing
+lang: cs
 title: "rodina polynomiálních hashovacích funkcí"
 ---
-
 Systém, který slouží pro obecné sestrojení k-nezávislého systému.
 
 # Definice $\mathcal{P}_k$

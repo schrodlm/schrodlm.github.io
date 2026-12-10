@@ -1,7 +1,10 @@
 ---
+tags:
+- algorithms
+- io_model
+lang: cs
 title: "transpozice čtvercové matice"
 ---
-
 Tato implementace algoritmu se zaměřuje na co největší optimalizaci v okruhu IO operací ([IO model](/notes/io-model/))
 
 ## Transpozice čtvercové matice

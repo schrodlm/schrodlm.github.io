@@ -1,8 +1,11 @@
 ---
-title: "univerzální turingův stroj"
+tags:
+- computability
+- turing_machine
+lang: cs
+title: "turingův stroj"
 ---
-
-Univerzální Turingův stroj je základní výpočetní model pro práci se složitostí a vyčíslitelností.
+Turingův stroj je základní výpočetní model pro práci se složitostí a vyčíslitelností.
 
 # Definice
 Typicky se definuje jako pětice tvaru:

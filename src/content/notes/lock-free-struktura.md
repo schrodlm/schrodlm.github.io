@@ -1,7 +1,10 @@
 ---
+tags:
+- concurrency
+- lock_free
+lang: cs
 title: "lock-free struktura"
 ---
-
 datová struktura určena pro použití v multi-threaded prostředí
 
 - Spoléhají se na **atomické operace** (např. [CAS](/notes/cas/), [LLSC](/notes/llsc/))

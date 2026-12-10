@@ -1,7 +1,11 @@
 ---
+tags:
+- data_structures
+- trees
+- amortization
+lang: cs
 title: "splay tree"
 ---
-
 ## Definice
 Jedná se o stromovou datovou strukturu (binary search tree, která se sama vyvažuje pomocí operací `find`, `insert`, `delete`) a zaručuje [amortizovanou složitost](/notes/amortized-complexity/) ($O(\log n)$) na všechny tyto operace. 
 

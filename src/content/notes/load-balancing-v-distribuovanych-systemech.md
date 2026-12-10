@@ -1,7 +1,9 @@
 ---
+tags:
+- distributed_system
+lang: cs
 title: "load balancing v distribuovaných systémech"
 ---
-
 Cílem je zajistit, aby žádný uzel nebyl přetížen, zatímco jiný zahálí. Tím přímo naplňujeme motivaci pro **scaling** a **výkon**.
 
 ### Cíle a prostředky

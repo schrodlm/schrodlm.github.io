@@ -1,7 +1,9 @@
 ---
+tags:
+- networking
+lang: en
 title: "switch"
 ---
-
 Switch is a **networking hardware** that connects devices on a network by using packet switching to receive and forward data to the destination device.
 ![Image](/assets/img/network_switch.png)
 

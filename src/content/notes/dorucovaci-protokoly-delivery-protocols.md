@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- communication
+lang: cs
 title: "doručovací protokoly (delivery protocols)"
 ---
-
 **Doručovací algoritmy** jsou konkrétní **implementace**, které zajišťují garance daného komunikačního modelu. Jsou to "stavební kameny", které realizují to, co komunikační model slibuje. 
 
 >[!note] Implementace doručovacích algoritmů

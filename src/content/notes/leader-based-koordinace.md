@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- coordination_mechanism
+lang: cs
 title: "leader-based koordinace"
 ---
-
 Tento mechanismus je jedním ze základních návrhových vzorů koordinace. Jeho podstata spočívá v tom, že jeden uzel v rámci skupiny procesů přijímá roli **vůdce (leadera)** a stává se jediným rozhodovacím bodem pro zbytek systému.
 
 >[!note] Kdy se používá

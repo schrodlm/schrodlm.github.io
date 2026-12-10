@@ -1,7 +1,10 @@
 ---
+tags:
+- data_structures
+- hashing
+lang: cs
 title: "bloom filter"
 ---
-
 Bloomův filtr je **pravděpodobnostní datová struktura**, která slouží k paměťově velmi úsporné reprezentaci množiny prvků. Umožňuje provádět dvě operace:
 - `insert`: Vložit prvek do množiny.
 - `find` (query): Zjistit, zda prvek v množině je.

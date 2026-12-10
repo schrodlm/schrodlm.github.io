@@ -1,4 +1,8 @@
 ---
+tags:
+- data_structures
+- trees
+lang: cs
 references:
   - "https://www.youtube.com/watch?v=Glp7THUpGow"
   - "https://mj.ucw.cz/vyuka/dsnotes/07-geom.pdf"

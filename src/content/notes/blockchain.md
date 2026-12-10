@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- blockchain
+lang: cs
 title: "blockchain"
 ---
-
 **Blockchain** je **technologie postavená na [P2P architektuře](/notes/peer-to-peer-p2p/)**, která využívá specifickou datovou strukturu k udržování distribuované účetní knihy (distributed ledger).
 
 ### Na čem je postaven? (Architektura)

@@ -23,3 +23,6 @@ Za mě je to předmět nabitý důležitými informacemi, které se hodí v kaž
 Zkouška byla náročná, ale díky kvalitním skriptům od Martina Mareše a zveřejněným otázkám je celkem přímočaré se na ni naučit. 
 
 
+
+
+

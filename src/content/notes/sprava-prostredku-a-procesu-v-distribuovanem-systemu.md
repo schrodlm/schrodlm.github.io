@@ -1,7 +1,9 @@
 ---
+tags:
+- distributed_system
+lang: cs
 title: "správa prostředků a procesů v distribuovaném systému"
 ---
-
 Co to je? V čem je to důležité? Proč to řešíme?
 
 Tady jsou asi příklady co spravujeme?

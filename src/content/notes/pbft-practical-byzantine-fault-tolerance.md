@@ -1,7 +1,11 @@
 ---
+tags:
+- distributed_system
+- consensus
+- fault_tolerance
+lang: cs
 title: "PBFT (practical byzantine fault tolerance)"
 ---
-
 Řeší problém byzantských generálů a obecně [byzantine failure](/notes/byzantine-failure/)
 
 

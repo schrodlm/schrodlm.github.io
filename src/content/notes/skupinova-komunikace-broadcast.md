@@ -1,6 +1,7 @@
 ---
 tags:
 - distributed_system
+- communication
 lang: cs
 title: "skupinová komunikace (broadcast)"
 ---

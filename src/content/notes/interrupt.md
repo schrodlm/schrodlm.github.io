@@ -1,7 +1,10 @@
 ---
+tags:
+- embedded
+- interrupts
+lang: cs
 title: "interrupt"
 ---
-
 Interrupt (přerušení) je mechanismus, kterým hardware nebo software asynchronně upozorní procesor, že nastala událost vyžadující pozornost.
 
 Když přijde interrupt, procesor přeruší aktuální provádění, uloží kontext (registry, program counter) a skočí do **interrupt handleru** — funkce, která událost obslouží. Po dokončení se vrátí k původnímu kódu.

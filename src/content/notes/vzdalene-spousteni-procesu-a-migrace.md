@@ -1,7 +1,9 @@
 ---
+tags:
+- distributed_system
+lang: cs
 title: "vzdálené spouštění procesů a migrace"
 ---
-
 Jak zařídit, aby kód běžel v distribuovaném systému tam, kde je to nejvýhodnější.
 
 ## Motivace

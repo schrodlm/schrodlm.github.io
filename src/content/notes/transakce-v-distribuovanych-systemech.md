@@ -1,7 +1,10 @@
 ---
+tags:
+- distributed_system
+- consensus
+lang: cs
 title: "transakce v distribuovaných systémech"
 ---
-
 nějak souvisí s konsenzem ale nevím moc jak. Něco ve smyslu:
 
 Ale zároveň:

@@ -1,7 +1,9 @@
 ---
+tags:
+- computer_architecture
+lang: en
 title: "machine instruction"
 ---
-
 Instruction is a **single operation of a processing unit** defined in its [instruction set](/notes/isa/).
 
 ## Practical use of the term instruction

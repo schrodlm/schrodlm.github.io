@@ -1,7 +1,10 @@
 ---
+tags:
+- formal_verification
+- hoare_logic
+lang: en
 title: "weakest precondition"
 ---
-
 source: https://www.cs.cmu.edu/~aldrich/courses/654-sp09/notes/3-hoare-notes.pdf
 
 

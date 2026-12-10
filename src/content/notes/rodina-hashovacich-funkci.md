@@ -1,7 +1,10 @@
 ---
+tags:
+- data_structures
+- hashing
+lang: cs
 title: "rodina hashovacích funkcí"
 ---
-
 Rodina [hashovacích funkcí](/notes/hashovaci-funkce/) je **množina více hashovacích funkcí** se stejným typem vstupu a výstupu, ze které můžeme náhodně vybírat.
 
 ## Intuitivní vysvětlení

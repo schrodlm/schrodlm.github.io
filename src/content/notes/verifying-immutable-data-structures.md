@@ -1,7 +1,10 @@
 ---
+tags:
+- formal_verification
+- invariants
+lang: en
 title: "verifying immutable data structures"
 ---
-
 # [Logical contracts](/notes/logical-contracts/) on data structures
 So far we were focused on logical contracts of *control structures*: How do functions, assignments and loops give rise to the verification conditions?
 

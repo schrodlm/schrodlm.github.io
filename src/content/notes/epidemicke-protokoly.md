@@ -1,7 +1,11 @@
 ---
+tags:
+- distributed_system
+- consistency
+- replication
+lang: cs
 title: "epidemické protokoly"
 ---
-
 Inspirovány šířením virů. Slouží k dosažení [eventual consistency](/notes/modely-konzistence-distribuovaneho-systemu/#eventual-consistency-případná) v masivních systémech (např. Cassandra).
 
 **Anti-Entropy**
