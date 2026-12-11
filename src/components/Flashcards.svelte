@@ -47,6 +47,7 @@
 
   let deckId = $state<string | undefined>();
   let topic = $state<string | undefined>();
+  let note = $state<string | undefined>();
   let now = $state(new Date());
   let loadedAt = Date.now();
 
@@ -68,9 +69,15 @@
   });
   // A topic I finished has nothing left to review; the choice then falls back to all topics.
   const activeTopic = $derived(topics.some((entry) => entry.tag === topic) ? topic : undefined);
+  const notes = $derived.by(() => {
+    void changes;
+    return deck?.notes(now, activeTopic) ?? [];
+  });
+  // The same for a note, and for one the chosen topic does not hold.
+  const activeNote = $derived(notes.some((entry) => entry.note === note) ? note : undefined);
   const planned = $derived.by(() => {
     void changes;
-    return deck?.plan(now, Math.random, activeTopic) ?? { ids: [], newCards: 0, backlog: false };
+    return deck?.plan(now, Math.random, { tag: activeTopic, note: activeNote }) ?? { ids: [], newCards: 0, backlog: false };
   });
   const dueByDeck = $derived.by(() => {
     void changes;
@@ -263,6 +270,7 @@
   function chooseDeck(id: string): void {
     deckId = id;
     topic = undefined;
+    note = undefined;
     storage.rememberDeck(id);
   }
 
@@ -274,7 +282,7 @@
   function start(extraNew = 0): void {
     if (deck === undefined) return;
     const startedAt = new Date();
-    const plan = deck.plan(startedAt, Math.random, activeTopic, extraNew);
+    const plan = deck.plan(startedAt, Math.random, { tag: activeTopic, note: activeNote }, extraNew);
     if (plan.ids.length === 0) return;
     void releaseSession?.();
     session = {
@@ -530,6 +538,14 @@
           <button aria-pressed={activeTopic === undefined} onclick={() => (topic = undefined)}>všechna témata</button>
           {#each topics as entry (entry.tag)}
             <button aria-pressed={activeTopic === entry.tag} onclick={() => (topic = entry.tag)}>{entry.tag} {entry.count}</button>
+          {/each}
+        </div>
+      {/if}
+      {#if notes.length > 1}
+        <div class="chips" role="group" aria-label="Poznámka">
+          <button aria-pressed={activeNote === undefined} onclick={() => (note = undefined)}>všechny poznámky</button>
+          {#each notes as entry (entry.note)}
+            <button aria-pressed={activeNote === entry.note} onclick={() => (note = entry.note)}>{entry.note} {entry.count}</button>
           {/each}
         </div>
       {/if}
