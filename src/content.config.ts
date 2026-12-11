@@ -126,6 +126,9 @@ const notes = defineCollection({
       source: url.optional(),
       references: z.array(url).optional(),
       related_course: text.optional(),
+      // How well I remember the note and since when, written by my flashcard reviews; never shown.
+      level: z.enum(['solid', 'shaky', 'forgotten'], { error: expected('"solid", "shaky" or "forgotten"') }).optional(),
+      level_date: isoDate.optional(),
     },
     'a note',
   ),
