@@ -7,8 +7,8 @@ const NOW = new Date(2026, 11, 6, 9, 0);
 const first = () => 0;
 const SECONDS = { think: 5, total: 8 };
 
-function card(id: string, tag = 'sky', deck = 'notes'): Flashcard {
-  return { id, deck, note: 'Stars', noteUrl: undefined, tags: [tag], question: `${id}?`, answer: `${id}.` };
+function card(id: string, tag = 'sky', deck = 'notes', note = 'Stars'): Flashcard {
+  return { id, deck, note, noteUrl: undefined, tags: [tag], question: `${id}?`, answer: `${id}.` };
 }
 
 /** A schedule in which each given card was answered "good" twice, so it left the learning steps. */
@@ -111,7 +111,7 @@ describe("a session's plan", () => {
 
   it('hands out more new cards when asked', async () => {
     const schedule = await DeckSchedule.replay(DECK, [card('a'), card('b'), card('c')], []);
-    expect(schedule.plan(NOW, first, undefined, 1).newCards).toBe(3);
+    expect(schedule.plan(NOW, first, {}, 1).newCards).toBe(3);
   });
 
   it('includes a card due later today and leaves out one due tomorrow', async () => {
@@ -133,7 +133,33 @@ describe("a session's plan", () => {
 
   it('narrows to one topic', async () => {
     const schedule = await DeckSchedule.replay(DECK, [card('a', 'sky'), card('b', 'sea')], []);
-    expect(schedule.plan(NOW, first, 'sea').ids).toEqual(['b']);
+    expect(schedule.plan(NOW, first, { tag: 'sea' }).ids).toEqual(['b']);
+  });
+
+  it('narrows to one note', async () => {
+    const schedule = await DeckSchedule.replay(DECK, [card('a', 'sky', 'notes', 'Stars'), card('b', 'sky', 'notes', 'Clouds')], []);
+    expect(schedule.plan(NOW, first, { note: 'Clouds' }).ids).toEqual(['b']);
+  });
+
+  it('narrows to one note of one topic', async () => {
+    const cards = [card('a', 'sky', 'notes', 'Stars'), card('b', 'sea', 'notes', 'Stars'), card('c', 'sea', 'notes', 'Tides')];
+    const schedule = await DeckSchedule.replay({ ...DECK, newPerDay: 5 }, cards, []);
+    expect(schedule.plan(NOW, first, { tag: 'sea', note: 'Stars' }).ids).toEqual(['b']);
+  });
+
+  it('lists the notes that have something to review, the fullest first', async () => {
+    const cards = [card('a', 'sky', 'notes', 'Stars'), card('b', 'sea', 'notes', 'Tides'), card('c', 'sea', 'notes', 'Tides')];
+    const schedule = await DeckSchedule.replay({ ...DECK, newPerDay: 5 }, cards, []);
+    expect(schedule.notes(NOW)).toEqual([
+      { note: 'Tides', count: 2 },
+      { note: 'Stars', count: 1 },
+    ]);
+  });
+
+  it('lists only the notes of the topic asked for', async () => {
+    const cards = [card('a', 'sky', 'notes', 'Stars'), card('b', 'sea', 'notes', 'Tides')];
+    const schedule = await DeckSchedule.replay({ ...DECK, newPerDay: 5 }, cards, []);
+    expect(schedule.notes(NOW, 'sky')).toEqual([{ note: 'Stars', count: 1 }]);
   });
 
   it('lists the topics that have something to review, the fullest first', async () => {
@@ -162,11 +188,11 @@ describe('more due than one session holds', () => {
 
   it('holds new cards back in a topic too', async () => {
     const schedule = await learned([...many, card('new', 'sea')], many.map((entry) => entry.id), 30);
-    expect(schedule.plan(NOW, first, 'sea')).toEqual({ ids: [], newCards: 0, backlog: true });
+    expect(schedule.plan(NOW, first, { tag: 'sea' })).toEqual({ ids: [], newCards: 0, backlog: true });
   });
 
   it('still gives new cards I ask for', async () => {
     const schedule = await learned([...many, card('new')], many.map((entry) => entry.id), 30);
-    expect(schedule.plan(NOW, first, undefined, 1).newCards).toBe(1);
+    expect(schedule.plan(NOW, first, {}, 1).newCards).toBe(1);
   });
 });

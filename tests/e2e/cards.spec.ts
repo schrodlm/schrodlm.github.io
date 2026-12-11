@@ -165,6 +165,23 @@ test.describe('the flashcards page', () => {
     await expect(page.locator('.question')).toHaveText('Která hvězda je nejblíž?');
   });
 
+  test('narrows a session to one note', async ({ page }) => {
+    await fakeRepository(page);
+    await unlock(page);
+    await page.getByRole('button', { name: /^Knots/ }).click();
+    await expect(page.locator('.count')).toHaveText('1 kartička');
+    await page.getByRole('button', { name: 'Začít' }).click();
+    await expect(page.locator('.question')).toHaveText('K čemu je lodní smyčka?');
+  });
+
+  test('offers only the notes of the chosen topic', async ({ page }) => {
+    await fakeRepository(page);
+    await unlock(page);
+    await expect(page.getByRole('group', { name: 'Poznámka' })).toBeVisible();
+    await page.getByRole('button', { name: /^sky/ }).click();
+    await expect(page.getByRole('group', { name: 'Poznámka' })).toHaveCount(0);
+  });
+
   test('hides the answer, the ratings and the clock until I uncover the answer', async ({ page }) => {
     await fakeRepository(page);
     await unlock(page);

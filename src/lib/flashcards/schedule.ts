@@ -64,6 +64,12 @@ function interleaved<T>(reviewed: T[], fresh: T[]): T[] {
   return result;
 }
 
+/** What a session is narrowed to. A field left out narrows nothing. */
+export interface Narrowing {
+  tag?: string;
+  note?: string;
+}
+
 interface Plan {
   ids: string[];
   newCards: number;
@@ -168,21 +174,22 @@ export class DeckSchedule {
 
   /**
    * The cards a session shows, in order: everything due by the end of today, shuffled across
-   * topics, with new cards up to the deck's daily limit spread among them. `tag` narrows the
-   * session to one topic; `extraNew` lifts the limit.
+   * topics, with new cards up to the deck's daily limit spread among them. `only` narrows the
+   * session to one topic, one note or both; `extraNew` lifts the limit.
    *
    * With more due than one session holds, the cards I most likely still know come first and new
    * cards wait: a session ends on time, so the order decides which cards it saves, and a card
    * already forgotten costs the same tomorrow.
    */
-  plan(now: Date, random: () => number, tag?: string, extraNew = 0): Plan {
-    const matches = (state: CardState) => tag === undefined || state.card.tags.includes(tag);
+  plan(now: Date, random: () => number, only: Narrowing = {}, extraNew = 0): Plan {
+    const matches = (state: CardState) =>
+      (only.tag === undefined || state.card.tags.includes(only.tag)) && (only.note === undefined || state.card.note === only.note);
     const seen = this.states.filter((state) => state.memory !== undefined);
     const startedToday = seen.filter((state) => dayKey(state.firstReviewAt!) === dayKey(now)).length;
     const tomorrow = addDays(now, 1);
     const dueInDeck = seen.filter((state) => state.memory!.dueAt < tomorrow);
     const dueStates = dueInDeck.filter(matches);
-    // Decided for the whole deck: a topic is a way to pick from the backlog, not a way around it.
+    // Decided for the whole deck: a topic or a note is a way to pick from the backlog, not a way around it.
     const backlog = dueInDeck.length > SESSION_CARDS;
     const allowance = (backlog ? 0 : Math.max(0, this.deck.newPerDay - startedToday)) + extraNew;
     const fresh = this.states
@@ -200,8 +207,17 @@ export class DeckSchedule {
   topics(now: Date): { tag: string; count: number }[] {
     const tags = [...new Set(this.states.flatMap((state) => state.card.tags))];
     return tags
-      .map((tag) => ({ tag, count: this.plan(now, () => 0, tag).ids.length }))
+      .map((tag) => ({ tag, count: this.plan(now, () => 0, { tag }).ids.length }))
       .filter((topic) => topic.count > 0)
       .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+  }
+
+  /** The notes that have something to review today, with how much; `tag` keeps those of one topic. */
+  notes(now: Date, tag?: string): { note: string; count: number }[] {
+    const notes = [...new Set(this.states.map((state) => state.card.note))];
+    return notes
+      .map((note) => ({ note, count: this.plan(now, () => 0, { tag, note }).ids.length }))
+      .filter((entry) => entry.count > 0)
+      .sort((a, b) => b.count - a.count || a.note.localeCompare(b.note));
   }
 }
