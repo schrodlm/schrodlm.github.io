@@ -87,6 +87,8 @@ schema first; otherwise the build fails on it.
 | `source` | web address | no | What the note is drawn from, such as a lecture recording. |
 | `references` | list of web addresses | no | Further sources. |
 | `related_course` | text | no | The code of the course the note belongs to, such as `NSWI028`. |
+| `level` | `solid`, `shaky` or `forgotten` | no | How well I remember the note, from my flashcard reviews. Accepted and never shown. |
+| `level_date` | date | no | The day of the review that set the level. Accepted and never shown. |
 
 The site keeps these but doesn't show them yet.
 

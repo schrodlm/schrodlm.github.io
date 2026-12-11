@@ -112,6 +112,10 @@ describe('the schemas', () => {
     expect(await issues('notes', note)).toEqual([]);
   });
 
+  test('accept a note with how well I remember it', async () => {
+    expect(await issues('notes', { ...valid.notes, level: 'shaky', level_date: '2025-10-19' })).toEqual([]);
+  });
+
   test('accept a course that is not rated yet', async () => {
     const { written: _, ratings: __, course_page: ___, ...unrated } = valid.courses;
     expect(await issues('courses', unrated)).toEqual([]);
@@ -136,6 +140,7 @@ describe('the schemas', () => {
   test.each<[Name, Record<string, unknown>, string]>([
     ['notes', { wroth_it: true }, 'wroth_it: is not a field a note takes'],
     ['notes', { slug: 'proj_2' }, 'slug: is not allowed'],
+    ['notes', { level: 'fine' }, 'level: must be "solid", "shaky" or "forgotten"'],
     ['notes', { draft: true }, 'draft: must be false or left out'],
     ['notes', { lang: 'Czech' }, 'lang: must be a language tag'],
     ['notes', { tags: 'one' }, 'tags: must be a list of tags'],
